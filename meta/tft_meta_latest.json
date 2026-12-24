@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
   "patch": "16.24",
-  "set_name": "Set 19 棱彩巡演 (Prismatic Tour)",
-  "updated_at": "2026-12-24T09:31:05Z",
+  "set_name": "Set 19 (Live Challenger Meta)",
+  "updated_at": "2026-12-24T09:44:16Z",
   "components": [
     {
       "id": "BF",
@@ -913,711 +913,904 @@
   ],
   "comps": [
     {
-      "id": "pentakill_mordekaiser",
-      "name_zh": "五杀铁男 (Pentakill Mordekaiser)",
+      "id": "live_bodyguard19_vi19",
+      "name_zh": "Bodyguard19Vi19 (Bodyguard19 Vi19)",
       "tier": "S",
-      "avg_place": 4.15,
       "playstyle": "FAST_8",
       "core_units": [
         {
-          "name_zh": "莫德凯撒",
-          "name_en": "Mordekaiser",
+          "name_zh": "Jax19",
+          "name_en": "Jax19",
+          "cost": 2,
           "aliases": [
-            "铁男"
-          ],
-          "cost": 4,
-          "is_carry": true
+            "Jax19"
+          ]
         },
         {
-          "name_zh": "约里克",
-          "name_en": "Yorick",
-          "aliases": [
-            "掘墓"
-          ],
-          "cost": 5,
-          "is_carry": false
-        },
-        {
-          "name_zh": "佛耶戈",
-          "name_en": "Viego",
-          "aliases": [
-            "破败王"
-          ],
-          "cost": 4,
-          "is_carry": true
-        },
-        {
-          "name_zh": "卡尔萨斯",
-          "name_en": "Karthus",
-          "aliases": [
-            "死歌"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "奥拉夫",
-          "name_en": "Olaf",
-          "aliases": [
-            "狂战士"
-          ],
+          "name_zh": "Lillia19",
+          "name_en": "Lillia19",
           "cost": 1,
-          "is_carry": false
+          "aliases": [
+            "Lillia19"
+          ]
         },
         {
-          "name_zh": "凯尔",
-          "name_en": "Kayle",
-          "aliases": [
-            "天使"
-          ],
+          "name_zh": "Seraphine19_Indie",
+          "name_en": "Seraphine19_Indie",
           "cost": 2,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "Bloodthirster",
-        "TitansResolve",
-        "Crownguard",
-        "SteraksGage",
-        "IonicSpark",
-        "WarmogsArmor"
-      ],
-      "tempo_rules": {
-        "2-1": "五杀或斗士打工，优先合日炎/饮血/泰坦保连胜",
-        "3-2": "拉6人口补羁绊，血量>65不D牌直接存钱",
-        "4-2": "拉8人口大搜二星莫德凯撒与佛耶戈锁血，后续上9补约里克"
-      },
-      "early_board": "奥拉夫+凯尔+低费斗士带饮血/泰坦打工",
-      "positioning_tip": "莫德凯撒与佛耶戈同侧二排防集火，约里克单顶前排"
-    },
-    {
-      "id": "choreographer_ahri",
-      "name_zh": "编舞阿狸 (Fast 8 Ahri)",
-      "tier": "S",
-      "avg_place": 4.18,
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "阿狸",
-          "name_en": "Ahri",
           "aliases": [
-            "狐狸"
-          ],
-          "cost": 4,
-          "is_carry": true
+            "Seraphine19_Indie"
+          ]
         },
         {
-          "name_zh": "妮蔻",
-          "name_en": "Neeko",
-          "aliases": [
-            "妮寇"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "辛德拉",
-          "name_en": "Syndra",
-          "aliases": [
-            "球女"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "扎克",
-          "name_en": "Zac",
-          "aliases": [
-            "生化魔人"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "加里奥",
-          "name_en": "Galio",
-          "aliases": [
-            "巨像"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "萨勒芬妮",
-          "name_en": "Seraphine",
-          "aliases": [
-            "芬妮"
-          ],
+          "name_zh": "Nasus19",
+          "name_en": "Nasus19",
           "cost": 2,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "BlueBuff",
-        "SpearOfShojin",
-        "JeweledGauntlet",
-        "NashorsTooth",
-        "GargoyleStoneplate",
-        "IonicSpark"
-      ],
-      "tempo_rules": {
-        "2-1": "用萨勒芬妮或低费法师带蓝霸符/青龙刀打工",
-        "3-2": "拉6人口保血量，优先做前排肉装与法穿离子火花",
-        "4-2": "拉8人口大搜二星阿狸与二星前排，成型即吃分"
-      },
-      "early_board": "萨勒芬妮+莉莉娅+妮蔻带蓝霸符打工",
-      "positioning_tip": "阿狸缩底角远离敌方刺客，加里奥与扎克居中吸收火力"
-    },
-    {
-      "id": "classical_jhin",
-      "name_zh": "古典戏命师烬 (Fast 8 Jhin)",
-      "tier": "S",
-      "avg_place": 4.21,
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "烬",
-          "name_en": "Jhin",
           "aliases": [
-            "戏命师"
-          ],
-          "cost": 4,
-          "is_carry": true
+            "Nasus19"
+          ]
         },
         {
-          "name_zh": "锤石",
-          "name_en": "Thresh",
-          "aliases": [
-            "魂锁典狱长"
-          ],
+          "name_zh": "Vi19",
+          "name_en": "Vi19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Vi19"
+          ]
         },
         {
-          "name_zh": "弗拉基米尔",
-          "name_en": "Vladimir",
-          "aliases": [
-            "吸血鬼"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "梅尔",
-          "name_en": "Mel",
-          "aliases": [
-            "梅尔"
-          ],
-          "cost": 5,
-          "is_carry": false
-        },
-        {
-          "name_zh": "奎桑提",
-          "name_en": "K'Sante",
-          "aliases": [
-            "老黑"
-          ],
-          "cost": 4,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "InfinityEdge",
-        "LastWhisper",
-        "GuinsoosRageblade",
-        "GiantSlayer",
-        "WarmogsArmor",
-        "Evenshroud"
-      ],
-      "tempo_rules": {
-        "2-1": "物理打工牌带无尽/轻语过渡，优先做薄暮法袍减甲",
-        "3-2": "拉6稳血，吃满50利息规划4-2拉8",
-        "4-2": "拉8人口搜二星烬与锤石，成型后上9补梅尔提上限"
-      },
-      "early_board": "低费物理射手+重装前排带无尽/轻语打工",
-      "positioning_tip": "烬放底角与敌方主C对角，锤石与奎桑提放第一排左右两侧"
-    },
-    {
-      "id": "gufeng_xayah",
-      "name_zh": "古风霞 (Fast 8 Xayah)",
-      "tier": "S",
-      "avg_place": 4.19,
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "霞",
-          "name_en": "Xayah",
-          "aliases": [
-            "逆羽"
-          ],
-          "cost": 4,
-          "is_carry": true
-        },
-        {
-          "name_zh": "洛",
-          "name_en": "Rakan",
-          "aliases": [
-            "幻翎"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "慎",
-          "name_en": "Shen",
-          "aliases": [
-            "腰子"
-          ],
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
           "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "阿狸",
-          "name_en": "Ahri",
           "aliases": [
-            "狐狸"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "内瑟斯",
-          "name_en": "Nasus",
-          "aliases": [
-            "狗头"
-          ],
-          "cost": 4,
-          "is_carry": false
+            "KSante19"
+          ]
         }
       ],
       "priority_items": [
         "GuinsoosRageblade",
-        "InfinityEdge",
-        "StrikersFlail",
-        "LastWhisper",
         "WarmogsArmor",
-        "GargoyleStoneplate"
+        "InfinityEdge",
+        "BlueBuff"
       ],
+      "early_board": "前期围绕「Bodyguard19」+ Jax19/Lillia19/Seraphine19_Indie 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Vi19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
-        "2-1": "攻速弓开局直接合羊刀打工，尽量走连胜",
-        "3-2": "6人口补高前排羁绊，不贪D牌",
-        "4-2": "拉8人口搜二星霞+二星洛/狗头锁血"
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
-      "early_board": "艾希或低费攻速牌带羊刀+斗士前排打工",
-      "positioning_tip": "霞放底角吃攻速启动，洛与慎站前排中间保后排"
+      "live_stats": {
+        "sample_boards": 10,
+        "avg_placement": 3.5,
+        "top4_rate_pct": 70.0,
+        "win_rate_pct": 10.0
+      }
     },
     {
-      "id": "zeri_vladimir_fast9",
-      "name_zh": "九五泽丽吸血鬼 (Fast 9 Zeri)",
+      "id": "live_oceansong19_zac19",
+      "name_zh": "OceanSong19Zac19 (OceanSong19 Zac19)",
       "tier": "S",
-      "avg_place": 3.98,
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Taric19",
+          "name_en": "Taric19",
+          "cost": 1,
+          "aliases": [
+            "Taric19"
+          ]
+        },
+        {
+          "name_zh": "Zac19",
+          "name_en": "Zac19",
+          "cost": 4,
+          "aliases": [
+            "Zac19"
+          ]
+        },
+        {
+          "name_zh": "Renekton19",
+          "name_en": "Renekton19",
+          "cost": 2,
+          "aliases": [
+            "Renekton19"
+          ]
+        },
+        {
+          "name_zh": "Graves19",
+          "name_en": "Graves19",
+          "cost": 4,
+          "aliases": [
+            "Graves19"
+          ]
+        },
+        {
+          "name_zh": "Taliyah19",
+          "name_en": "Taliyah19",
+          "cost": 4,
+          "aliases": [
+            "Taliyah19"
+          ]
+        },
+        {
+          "name_zh": "Yuumi19",
+          "name_en": "Yuumi19",
+          "cost": 4,
+          "aliases": [
+            "Yuumi19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「OceanSong19」+ Taric19/Renekton19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 9,
+        "avg_placement": 3.56,
+        "top4_rate_pct": 55.6,
+        "win_rate_pct": 22.2
+      }
+    },
+    {
+      "id": "live_illbeats19_vayne19",
+      "name_zh": "Illbeats19Vayne19 (Illbeats19 Vayne19)",
+      "tier": "S",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Kaisa19",
+          "name_en": "Kaisa19",
+          "cost": 3,
+          "aliases": [
+            "Kaisa19"
+          ]
+        },
+        {
+          "name_zh": "Illaoi19",
+          "name_en": "Illaoi19",
+          "cost": 2,
+          "aliases": [
+            "Illaoi19"
+          ]
+        },
+        {
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
+          "cost": 4,
+          "aliases": [
+            "Vayne19"
+          ]
+        },
+        {
+          "name_zh": "Draven19",
+          "name_en": "Draven19",
+          "cost": 3,
+          "aliases": [
+            "Draven19"
+          ]
+        },
+        {
+          "name_zh": "Braum19",
+          "name_en": "Braum19",
+          "cost": 3,
+          "aliases": [
+            "Braum19"
+          ]
+        },
+        {
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
+          "aliases": [
+            "Olaf19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Illbeats19」+ Kaisa19/Illaoi19/Draven19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Vayne19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 9,
+        "avg_placement": 3.78,
+        "top4_rate_pct": 66.7,
+        "win_rate_pct": 0.0
+      }
+    },
+    {
+      "id": "live_twistedfate19_uniquetrait_zac19",
+      "name_zh": "TwistedFate19_UniqueTraitZac19 (TwistedFate19_UniqueTrait Zac19)",
+      "tier": "S",
       "playstyle": "FAST_9",
       "core_units": [
         {
-          "name_zh": "泽丽",
-          "name_en": "Zeri",
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
           "aliases": [
-            "祖安花火"
-          ],
-          "cost": 5,
-          "is_carry": true
+            "Olaf19"
+          ]
         },
         {
-          "name_zh": "弗拉基米尔",
-          "name_en": "Vladimir",
+          "name_zh": "Taric19",
+          "name_en": "Taric19",
+          "cost": 1,
           "aliases": [
-            "吸血鬼"
-          ],
+            "Taric19"
+          ]
+        },
+        {
+          "name_zh": "Zac19",
+          "name_en": "Zac19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Zac19"
+          ]
         },
         {
-          "name_zh": "蒙多医生",
-          "name_en": "Dr. Mundo",
-          "aliases": [
-            "蒙多"
-          ],
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Vayne19"
+          ]
         },
         {
-          "name_zh": "卢锡安",
-          "name_en": "Lucian",
-          "aliases": [
-            "奥巴马"
-          ],
-          "cost": 5,
-          "is_carry": true
-        },
-        {
-          "name_zh": "加里奥",
-          "name_en": "Galio",
-          "aliases": [
-            "巨像"
-          ],
+          "name_zh": "Pyke19",
+          "name_en": "Pyke19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Pyke19"
+          ]
+        },
+        {
+          "name_zh": "Graves19",
+          "name_en": "Graves19",
+          "cost": 4,
+          "aliases": [
+            "Graves19"
+          ]
         }
       ],
       "priority_items": [
         "GuinsoosRageblade",
-        "RedBuff",
-        "InfinityEdge",
         "WarmogsArmor",
-        "SunfireCape",
-        "DragonsClaw"
+        "InfinityEdge",
+        "BlueBuff"
       ],
+      "early_board": "前期围绕「TwistedFate19_UniqueTrait」+ Olaf19/Taric19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
-        "2-1": "有经济海克斯或天胡连胜才走九五，前期合日炎/羊刀直接压战力",
-        "3-2": "全力拉人口保血量，绝不在7级浪费经济",
-        "4-2": "8级小搜稳血即可，5-1必须拉9大搜二星泽丽与五费大核"
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
-      "early_board": "任意二星连胜体系+羊刀/日炎强力打工",
-      "positioning_tip": "泽丽与卢锡安分站两侧底角防AOE，蒙多单顶吸伤"
+      "live_stats": {
+        "sample_boards": 11,
+        "avg_placement": 3.91,
+        "top4_rate_pct": 54.5,
+        "win_rate_pct": 0.0
+      }
     },
     {
-      "id": "jazz_jinx",
-      "name_zh": "爵士金克丝 (Fast 8 Jazz Jinx)",
+      "id": "live_juggernaut19_zac19",
+      "name_zh": "Juggernaut19Zac19 (Juggernaut19 Zac19)",
+      "tier": "S",
+      "playstyle": "FAST_9",
+      "core_units": [
+        {
+          "name_zh": "Zac19",
+          "name_en": "Zac19",
+          "cost": 4,
+          "aliases": [
+            "Zac19"
+          ]
+        },
+        {
+          "name_zh": "Yorick19",
+          "name_en": "Yorick19",
+          "cost": 4,
+          "aliases": [
+            "Yorick19"
+          ]
+        },
+        {
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
+          "aliases": [
+            "Olaf19"
+          ]
+        },
+        {
+          "name_zh": "Taric19",
+          "name_en": "Taric19",
+          "cost": 1,
+          "aliases": [
+            "Taric19"
+          ]
+        },
+        {
+          "name_zh": "Graves19",
+          "name_en": "Graves19",
+          "cost": 4,
+          "aliases": [
+            "Graves19"
+          ]
+        },
+        {
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
+          "cost": 4,
+          "aliases": [
+            "Vayne19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Juggernaut19」+ Olaf19/Taric19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 11,
+        "avg_placement": 4.09,
+        "top4_rate_pct": 63.6,
+        "win_rate_pct": 9.1
+      }
+    },
+    {
+      "id": "live_trickshot19_zac19",
+      "name_zh": "Trickshot19Zac19 (Trickshot19 Zac19)",
+      "tier": "S",
+      "playstyle": "FAST_9",
+      "core_units": [
+        {
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
+          "aliases": [
+            "Olaf19"
+          ]
+        },
+        {
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
+          "cost": 4,
+          "aliases": [
+            "Vayne19"
+          ]
+        },
+        {
+          "name_zh": "Zac19",
+          "name_en": "Zac19",
+          "cost": 4,
+          "aliases": [
+            "Zac19"
+          ]
+        },
+        {
+          "name_zh": "Gnar19",
+          "name_en": "Gnar19",
+          "cost": 1,
+          "aliases": [
+            "Gnar19"
+          ]
+        },
+        {
+          "name_zh": "Yorick19",
+          "name_en": "Yorick19",
+          "cost": 4,
+          "aliases": [
+            "Yorick19"
+          ]
+        },
+        {
+          "name_zh": "TwistedFate19",
+          "name_en": "TwistedFate19",
+          "cost": 4,
+          "aliases": [
+            "TwistedFate19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Trickshot19」+ Olaf19/Gnar19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 8,
+        "avg_placement": 4.12,
+        "top4_rate_pct": 62.5,
+        "win_rate_pct": 25.0
+      }
+    },
+    {
+      "id": "live_heartsteel19_yone19",
+      "name_zh": "Heartsteel19Yone19 (Heartsteel19 Yone19)",
       "tier": "A",
-      "avg_place": 4.3,
+      "playstyle": "FAST_9",
+      "core_units": [
+        {
+          "name_zh": "Sett19",
+          "name_en": "Sett19",
+          "cost": 1,
+          "aliases": [
+            "Sett19"
+          ]
+        },
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
+          "cost": 3,
+          "aliases": [
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "Kayn19",
+          "name_en": "Kayn19",
+          "cost": 1,
+          "aliases": [
+            "Kayn19"
+          ]
+        },
+        {
+          "name_zh": "Alune19",
+          "name_en": "Alune19",
+          "cost": 4,
+          "aliases": [
+            "Alune19"
+          ]
+        },
+        {
+          "name_zh": "Leona19",
+          "name_en": "Leona19",
+          "cost": 4,
+          "aliases": [
+            "Leona19"
+          ]
+        },
+        {
+          "name_zh": "Yone19",
+          "name_en": "Yone19",
+          "cost": 4,
+          "aliases": [
+            "Yone19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Heartsteel19」+ Sett19/KSante19/Kayn19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yone19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 13,
+        "avg_placement": 4.23,
+        "top4_rate_pct": 53.8,
+        "win_rate_pct": 15.4
+      }
+    },
+    {
+      "id": "live_swiftstriker19_yorick19",
+      "name_zh": "Swiftstriker19Yorick19 (Swiftstriker19 Yorick19)",
+      "tier": "A",
       "playstyle": "FAST_8",
       "core_units": [
         {
-          "name_zh": "金克丝",
-          "name_en": "Jinx",
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
           "aliases": [
-            "暴走萝莉"
-          ],
+            "Galio19"
+          ]
+        },
+        {
+          "name_zh": "Kayle19",
+          "name_en": "Kayle19",
           "cost": 4,
-          "is_carry": true
+          "aliases": [
+            "Kayle19"
+          ]
         },
         {
-          "name_zh": "悠米",
-          "name_en": "Yuumi",
-          "aliases": [
-            "猫咪"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "巴德",
-          "name_en": "Bard",
-          "aliases": [
-            "星界游神"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "艾克",
-          "name_en": "Ekko",
-          "aliases": [
-            "时间刺客"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "扎克",
-          "name_en": "Zac",
-          "aliases": [
-            "生化魔人"
-          ],
+          "name_zh": "Locke19",
+          "name_en": "Locke19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Locke19"
+          ]
+        },
+        {
+          "name_zh": "Yorick19",
+          "name_en": "Yorick19",
+          "cost": 4,
+          "aliases": [
+            "Yorick19"
+          ]
+        },
+        {
+          "name_zh": "Bard19",
+          "name_en": "Bard19",
+          "cost": 3,
+          "aliases": [
+            "Bard19"
+          ]
+        },
+        {
+          "name_zh": "Swain19",
+          "name_en": "Swain19",
+          "cost": 3,
+          "aliases": [
+            "Swain19"
+          ]
         }
       ],
       "priority_items": [
         "GuinsoosRageblade",
-        "SpearOfShojin",
+        "WarmogsArmor",
         "InfinityEdge",
-        "RedBuff",
-        "GargoyleStoneplate",
-        "Evenshroud"
+        "BlueBuff"
       ],
+      "early_board": "前期围绕「Swiftstriker19」+ Galio19/Bard19/Swain19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yorick19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
-        "2-1": "多羁绊打工，优先合羊刀或红霸符",
-        "3-2": "拉6人口拼多多羁绊吃爵士加成",
-        "4-2": "拉8搜二星金克丝并拼出尽量多的2件套羁绊"
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
-      "early_board": "多羁绊2星拼多多带羊刀/红霸符过渡",
-      "positioning_tip": "金克丝与悠米同侧缩角，艾克与扎克顶第一排"
+      "live_stats": {
+        "sample_boards": 13,
+        "avg_placement": 4.31,
+        "top4_rate_pct": 61.5,
+        "win_rate_pct": 0.0
+      }
     },
     {
-      "id": "reroll_qiyana",
-      "name_zh": "赌奇亚娜 (Lvl 6 Reroll Qiyana)",
+      "id": "live_pentakill19_yorick19",
+      "name_zh": "Pentakill19Yorick19 (Pentakill19 Yorick19)",
       "tier": "A",
-      "avg_place": 4.24,
-      "playstyle": "REROLL_6",
+      "playstyle": "FAST_9",
       "core_units": [
         {
-          "name_zh": "奇亚娜",
-          "name_en": "Qiyana",
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
           "aliases": [
-            "元素女皇"
-          ],
-          "cost": 2,
-          "is_carry": true
+            "Olaf19"
+          ]
         },
         {
-          "name_zh": "贾克斯",
-          "name_en": "Jax",
-          "aliases": [
-            "武器"
-          ],
-          "cost": 2,
-          "is_carry": false
-        },
-        {
-          "name_zh": "艾克",
-          "name_en": "Ekko",
-          "aliases": [
-            "时间刺客"
-          ],
+          "name_zh": "Viego19",
+          "name_en": "Viego19",
           "cost": 3,
-          "is_carry": false
+          "aliases": [
+            "Viego19"
+          ]
         },
         {
-          "name_zh": "卡特琳娜",
-          "name_en": "Katarina",
-          "aliases": [
-            "卡特"
-          ],
-          "cost": 2,
-          "is_carry": false
-        },
-        {
-          "name_zh": "佛耶戈",
-          "name_en": "Viego",
-          "aliases": [
-            "破败王"
-          ],
+          "name_zh": "Mordekaiser19",
+          "name_en": "Mordekaiser19",
           "cost": 4,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "Bloodthirster",
-        "TitansResolve",
-        "HandOfJustice",
-        "EdgeOfNight",
-        "SteraksGage"
-      ],
-      "tempo_rules": {
-        "2-1": "来3张以上奇亚娜且有战士装再定阵，前期存钱不升级",
-        "3-2": "拉6人口卡50利息慢D三星奇亚娜与贾克斯",
-        "4-2": "奇亚娜三星后立刻拉人口补高费羁绊"
-      },
-      "early_board": "奇亚娜+贾克斯直接上场吃战士装打工",
-      "positioning_tip": "奇亚娜放第二排侧翼切入敌方后排，贾克斯顶正前方"
-    },
-    {
-      "id": "reroll_ashe",
-      "name_zh": "重装寒冰 (Lvl 6 Reroll Ashe)",
-      "tier": "A",
-      "avg_place": 4.28,
-      "playstyle": "REROLL_6",
-      "core_units": [
-        {
-          "name_zh": "艾希",
-          "name_en": "Ashe",
           "aliases": [
-            "寒冰"
-          ],
-          "cost": 2,
-          "is_carry": true
+            "Mordekaiser19"
+          ]
         },
         {
-          "name_zh": "内瑟斯",
-          "name_en": "Nasus",
-          "aliases": [
-            "狗头"
-          ],
+          "name_zh": "Yorick19",
+          "name_en": "Yorick19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Yorick19"
+          ]
         },
         {
-          "name_zh": "盖伦",
-          "name_en": "Garen",
-          "aliases": [
-            "德玛"
-          ],
+          "name_zh": "Karthus19",
+          "name_en": "Karthus19",
           "cost": 2,
-          "is_carry": false
+          "aliases": [
+            "Karthus19"
+          ]
         },
         {
-          "name_zh": "阿木木",
-          "name_en": "Amumu",
+          "name_zh": "Kayle19",
+          "name_en": "Kayle19",
+          "cost": 4,
           "aliases": [
-            "木木"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "瑟提",
-          "name_en": "Sett",
-          "aliases": [
-            "腕豪"
-          ],
-          "cost": 2,
-          "is_carry": false
+            "Kayle19"
+          ]
         }
       ],
       "priority_items": [
         "GuinsoosRageblade",
-        "LastWhisper",
-        "InfinityEdge",
         "WarmogsArmor",
-        "GargoyleStoneplate",
-        "SunfireCape"
-      ],
-      "tempo_rules": {
-        "2-1": "攻速开局且艾希数量多时玩，前期吃连败或连胜攒50金",
-        "3-2": "6人口卡50利息慢D三星艾希和三星前排",
-        "4-2": "艾希三星后上7/8补高重装与狗头"
-      },
-      "early_board": "艾希+盖伦+瑟提低费重装直接过渡",
-      "positioning_tip": "艾希站底角防钩，三星重装一字排开顶前排"
-    },
-    {
-      "id": "reroll_kaisa_viego",
-      "name_zh": "7人口赌卡莎/佛耶戈 (Lvl 7 Reroll)",
-      "tier": "A",
-      "avg_place": 4.32,
-      "playstyle": "REROLL_7",
-      "core_units": [
-        {
-          "name_zh": "卡莎",
-          "name_en": "Kai'Sa",
-          "aliases": [
-            "虚空之女"
-          ],
-          "cost": 3,
-          "is_carry": true
-        },
-        {
-          "name_zh": "伊芙琳",
-          "name_en": "Evelynn",
-          "aliases": [
-            "寡妇"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "德莱文",
-          "name_en": "Draven",
-          "aliases": [
-            "荣耀行刑官"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "佛耶戈",
-          "name_en": "Viego",
-          "aliases": [
-            "破败王"
-          ],
-          "cost": 4,
-          "is_carry": true
-        },
-        {
-          "name_zh": "斯维因",
-          "name_en": "Swain",
-          "aliases": [
-            "乌鸦"
-          ],
-          "cost": 3,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "SpearOfShojin",
         "InfinityEdge",
-        "LastWhisper",
-        "Bloodthirster",
-        "SunfireCape",
-        "WarmogsArmor"
+        "BlueBuff"
       ],
+      "early_board": "前期围绕「Pentakill19」+ Olaf19/Viego19/Karthus19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yorick19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
-        "2-1": "前期稳经济拉人口，优先做青龙刀或物理装",
-        "3-2": "6人口稳血，3-5或4-1拉7人口",
-        "4-2": "7人口卡50利息慢D三星卡莎与斯维因，血量低直接梭哈"
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
-      "early_board": "低费射手带青龙刀+斯维因前排打工",
-      "positioning_tip": "卡莎缩底角防切，佛耶戈放二排侧翼收割残局"
+      "live_stats": {
+        "sample_boards": 8,
+        "avg_placement": 4.38,
+        "top4_rate_pct": 50.0,
+        "win_rate_pct": 12.5
+      }
     },
     {
-      "id": "reroll_ziggs_neeko",
-      "name_zh": "KDA高能炸弹人 (Lvl 5/6 Reroll)",
-      "tier": "A",
-      "avg_place": 4.35,
-      "playstyle": "REROLL_5",
+      "id": "live_garen19_uniquetrait_yuumi19",
+      "name_zh": "Garen19_UniqueTraitYuumi19 (Garen19_UniqueTrait Yuumi19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
       "core_units": [
         {
-          "name_zh": "吉格斯",
-          "name_en": "Ziggs",
-          "aliases": [
-            "炸弹人"
-          ],
-          "cost": 1,
-          "is_carry": true
-        },
-        {
-          "name_zh": "妮蔻",
-          "name_en": "Neeko",
-          "aliases": [
-            "妮寇"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "莉莉娅",
-          "name_en": "Lillia",
-          "aliases": [
-            "小鹿"
-          ],
-          "cost": 1,
-          "is_carry": false
-        },
-        {
-          "name_zh": "阿狸",
-          "name_en": "Ahri",
-          "aliases": [
-            "狐狸"
-          ],
+          "name_zh": "Yuumi19",
+          "name_en": "Yuumi19",
           "cost": 4,
-          "is_carry": false
+          "aliases": [
+            "Yuumi19"
+          ]
         },
         {
-          "name_zh": "萨勒芬妮",
-          "name_en": "Seraphine",
+          "name_zh": "Leona19",
+          "name_en": "Leona19",
+          "cost": 4,
           "aliases": [
-            "芬妮"
-          ],
+            "Leona19"
+          ]
+        },
+        {
+          "name_zh": "Garen19",
+          "name_en": "Garen19",
+          "cost": 4,
+          "aliases": [
+            "Garen19"
+          ]
+        },
+        {
+          "name_zh": "Illaoi19",
+          "name_en": "Illaoi19",
           "cost": 2,
-          "is_carry": false
+          "aliases": [
+            "Illaoi19"
+          ]
+        },
+        {
+          "name_zh": "Lucian19",
+          "name_en": "Lucian19",
+          "cost": 2,
+          "aliases": [
+            "Lucian19"
+          ]
+        },
+        {
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
+          "aliases": [
+            "Galio19"
+          ]
         }
       ],
       "priority_items": [
-        "SpearOfShojin",
-        "NashorsTooth",
-        "JeweledGauntlet",
-        "IonicSpark",
+        "GuinsoosRageblade",
         "WarmogsArmor",
-        "GargoyleStoneplate"
+        "InfinityEdge",
+        "BlueBuff"
       ],
+      "early_board": "前期围绕「Garen19_UniqueTrait」+ Illaoi19/Lucian19/Galio19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yuumi19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
-        "2-1": "开局白嫖4张以上吉格斯才赌，2阶段绝不按F升级",
-        "3-1": "4级大搜一波到30金找三星吉格斯，未出则5级卡50慢D",
-        "4-2": "三星后快速拉7/8开高K/DA补阿狸"
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
-      "early_board": "吉格斯+莉莉娅+萨勒芬妮直接KDA打工",
-      "positioning_tip": "吉格斯站灯光格底角，妮蔻带肉装单顶前排聚怪"
+      "live_stats": {
+        "sample_boards": 43,
+        "avg_placement": 4.63,
+        "top4_rate_pct": 44.2,
+        "win_rate_pct": 9.3
+      }
+    },
+    {
+      "id": "live_kda19_graves19",
+      "name_zh": "KDA19Graves19 (KDA19 Graves19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Qiyana19",
+          "name_en": "Qiyana19",
+          "cost": 2,
+          "aliases": [
+            "Qiyana19"
+          ]
+        },
+        {
+          "name_zh": "Evelynn19",
+          "name_en": "Evelynn19",
+          "cost": 3,
+          "aliases": [
+            "Evelynn19"
+          ]
+        },
+        {
+          "name_zh": "Kennen19",
+          "name_en": "Kennen19",
+          "cost": 1,
+          "aliases": [
+            "Kennen19"
+          ]
+        },
+        {
+          "name_zh": "Ekko19",
+          "name_en": "Ekko19",
+          "cost": 3,
+          "aliases": [
+            "Ekko19"
+          ]
+        },
+        {
+          "name_zh": "Gragas19",
+          "name_en": "Gragas19",
+          "cost": 2,
+          "aliases": [
+            "Gragas19"
+          ]
+        },
+        {
+          "name_zh": "Graves19",
+          "name_en": "Graves19",
+          "cost": 4,
+          "aliases": [
+            "Graves19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「KDA19」+ Qiyana19/Evelynn19/Kennen19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Graves19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 8,
+        "avg_placement": 4.75,
+        "top4_rate_pct": 50.0,
+        "win_rate_pct": 0.0
+      }
+    },
+    {
+      "id": "live_ionicspark19_shyvana19",
+      "name_zh": "IonicSpark19Shyvana19 (IonicSpark19 Shyvana19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Jinx19",
+          "name_en": "Jinx19",
+          "cost": 4,
+          "aliases": [
+            "Jinx19"
+          ]
+        },
+        {
+          "name_zh": "Shyvana19",
+          "name_en": "Shyvana19",
+          "cost": 4,
+          "aliases": [
+            "Shyvana19"
+          ]
+        },
+        {
+          "name_zh": "Elise19",
+          "name_en": "Elise19",
+          "cost": 1,
+          "aliases": [
+            "Elise19"
+          ]
+        },
+        {
+          "name_zh": "Gwen19",
+          "name_en": "Gwen19",
+          "cost": 4,
+          "aliases": [
+            "Gwen19"
+          ]
+        },
+        {
+          "name_zh": "Annie19",
+          "name_en": "Annie19",
+          "cost": 2,
+          "aliases": [
+            "Annie19"
+          ]
+        },
+        {
+          "name_zh": "Tibbers19",
+          "name_en": "Tibbers19",
+          "cost": 3,
+          "aliases": [
+            "Tibbers19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「IonicSpark19」+ Elise19/Annie19/Tibbers19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Shyvana19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 10,
+        "avg_placement": 5.8,
+        "top4_rate_pct": 30.0,
+        "win_rate_pct": 0.0
+      }
     }
   ]
 }
