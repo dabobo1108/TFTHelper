@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "patch": "16.24",
   "set_name": "Set 19 棱彩巡演 (Prismatic Tour)",
-  "updated_at": "2026-12-24T08:47:36Z",
+  "updated_at": "2026-12-24T09:14:50Z",
   "components": [
     {
       "id": "BF",
@@ -552,7 +552,8 @@
       "aliases": [
         "男爵之巢",
         "纳什之巢",
-        "Barons Lair"
+        "Barons Lair",
+        "男爵幻域"
       ],
       "tier": "S",
       "category": "COMBAT",
@@ -570,7 +571,8 @@
       "aliases": [
         "升级咯",
         "升级洛",
-        "Level Up"
+        "Level Up",
+        "升级。"
       ],
       "tier": "S",
       "category": "ECON",
@@ -587,7 +589,8 @@
       "name_en": "Booster Pack+",
       "aliases": [
         "补充包",
-        "Booster Pack"
+        "Booster Pack",
+        "扩展包++"
       ],
       "tier": "S",
       "category": "ECON",
@@ -604,7 +607,8 @@
       "name_en": "Booster Pack++",
       "aliases": [
         "补充包++",
-        "Booster Pack++"
+        "Booster Pack++",
+        "扩展包++"
       ],
       "tier": "S",
       "category": "ECON",
@@ -622,7 +626,8 @@
       "aliases": [
         "便携锻炉",
         "锻炉",
-        "Portable Forge"
+        "Portable Forge",
+        "便携锻炉++"
       ],
       "tier": "S",
       "category": "ITEMS",
@@ -640,7 +645,8 @@
       "aliases": [
         "战略家厨房",
         "厨房",
-        "Tacticians Kitchen"
+        "Tacticians Kitchen",
+        "锅铲厨房"
       ],
       "tier": "S",
       "category": "TRAIT",
@@ -674,7 +680,8 @@
       "name_en": "Upward Mobility",
       "aliases": [
         "阶层跃升",
-        "Upward Mobility"
+        "Upward Mobility",
+        "上进心"
       ],
       "tier": "A",
       "category": "ECON",
@@ -691,7 +698,8 @@
       "name_en": "Worth the Wait",
       "aliases": [
         "值得等待",
-        "Worth the Wait"
+        "Worth the Wait",
+        "值得等待 II"
       ],
       "tier": "A",
       "category": "REROLL",
@@ -708,7 +716,8 @@
       "name_en": "Caretaker's Favor",
       "aliases": [
         "看护者恩惠",
-        "Caretakers Favor"
+        "Caretakers Favor",
+        "游神的眷顾"
       ],
       "tier": "A",
       "category": "ITEMS",
@@ -726,7 +735,8 @@
       "aliases": [
         "潘多拉的装备",
         "潘朵拉装备",
-        "Pandoras Items"
+        "Pandoras Items",
+        "潘朵拉的装备 II"
       ],
       "tier": "A",
       "category": "ITEMS",
@@ -744,7 +754,8 @@
       "aliases": [
         "精密计算",
         "精打细算",
-        "Calculated Loss"
+        "Calculated Loss",
+        "存心失利"
       ],
       "tier": "A",
       "category": "ECON",
@@ -761,7 +772,8 @@
       "name_en": "Explosive Growth",
       "aliases": [
         "爆发增长",
-        "Explosive Growth+"
+        "Explosive Growth+",
+        "爆炸式增长+"
       ],
       "tier": "A",
       "category": "ECON",
@@ -778,7 +790,8 @@
       "name_en": "Jeweled Lotus",
       "aliases": [
         "珠光莲花II",
-        "Jeweled Lotus II"
+        "Jeweled Lotus II",
+        "珠光莲花 I"
       ],
       "tier": "A",
       "category": "COMBAT",
@@ -795,7 +808,8 @@
       "name_en": "Ascension",
       "aliases": [
         "飞升",
-        "Ascension"
+        "Ascension",
+        "神器专家：飞升护符"
       ],
       "tier": "B",
       "category": "COMBAT",
@@ -813,7 +827,8 @@
       "aliases": [
         "源计划链路",
         "上行链路",
-        "Cybernetic Uplink"
+        "Cybernetic Uplink",
+        "源计划上行链路 I"
       ],
       "tier": "A",
       "category": "COMBAT",
@@ -847,7 +862,8 @@
       "name_en": "Clear Mind",
       "aliases": [
         "清晰头脑",
-        "Clear Mind"
+        "Clear Mind",
+        "让备战席在战斗结束时处于空置状态达@TFTUnitProperty.:TFT16_Explorer_QuestVariable1@回合。"
       ],
       "tier": "A",
       "category": "ECON",
@@ -864,7 +880,8 @@
       "name_en": "Cluttered Mind",
       "aliases": [
         "纷乱头脑",
-        "Cluttered Mind"
+        "Cluttered Mind",
+        "让备战席在战斗结束时处于满员状态达@TFTUnitProperty.:TFT16_Explorer_QuestVariable1@回合。"
       ],
       "tier": "A",
       "category": "ECON",
@@ -881,7 +898,8 @@
       "name_en": "Branching Out",
       "aliases": [
         "开枝散叶+",
-        "Branching Out"
+        "Branching Out",
+        "节外生枝+"
       ],
       "tier": "A",
       "category": "TRAIT",
