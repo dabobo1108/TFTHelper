@@ -1,0 +1,83 @@
+name: Android 14 Tablet Emulator CI Test
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  unit-and-emulator-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect Android project root
+        id: root
+        run: |
+          if [ -f "build.gradle.kts" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f "TFTHelper/build.gradle.kts" ]; then
+            echo "dir=TFTHelper" >> "$GITHUB_OUTPUT"
+          else
+            echo "ERROR: Could not find build.gradle.kts"
+            ls -la
+            exit 1
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Enable KVM for fast Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run 14 JVM Unit & Multi-Round Simulation Tests
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: gradle testDebugUnitTest --no-daemon
+
+      - name: Build Debug & Release APKs
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: gradle assembleDebug assembleRelease --no-daemon
+
+      - name: Run Android 14 Tablet Emulator (1920x1200) & Real ML Kit OCR Tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -skin 1920x1200
+          disable-animations: true
+          script: |
+            set -e
+            cd "${{ steps.root.outputs.dir }}"
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell appops set com.tfthelper.tablet.debug SYSTEM_ALERT_WINDOW allow
+            adb shell pm grant com.tfthelper.tablet.debug android.permission.POST_NOTIFICATIONS || true
+            adb shell am start -n com.tfthelper.tablet.debug/com.tfthelper.ui.MainActivity
+            sleep 4
+            adb exec-out screencap -p > emulator_main_screen.png
+            gradle connectedDebugAndroidTest --no-daemon
+
+      - name: Upload Emulator Screenshot, Test Reports & APKs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfthelper-android14-tablet-test-artifacts
+          path: |
+            **/emulator_main_screen.png
+            **/app/build/reports/tests/testDebugUnitTest/
+            **/app/build/reports/androidTests/connected/
+            **/app/build/outputs/apk/release/app-release.apk
