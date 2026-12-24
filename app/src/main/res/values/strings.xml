@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">云顶棋路助手</string>
+    <string name="notification_channel_name">云顶实时辅助服务</string>
+    <string name="notification_title">云顶棋路助手运行中</string>
+    <string name="notification_text">常驻静默抽帧已就绪，点击游戏内悬浮球即可分析</string>
+</resources>

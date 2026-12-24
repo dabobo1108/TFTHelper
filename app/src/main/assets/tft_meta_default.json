@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "patch": "19.2b",
+  "set_name": "Set 19 棱彩巡演 (Prismatic Tour)",
+  "updated_at": "2026-12-24T08:00:00Z",
+  "components": [
+    { "id": "BF", "name_zh": "暴风大剑", "name_en": "B.F. Sword", "short_zh": "大剑" },
+    { "id": "BOW", "name_zh": "反曲之弓", "name_en": "Recurve Bow", "short_zh": "攻速" },
+    { "id": "ROD", "name_zh": "无用大棒", "name_en": "Needlessly Large Rod", "short_zh": "大棒" },
+    { "id": "TEAR", "name_zh": "女神之泪", "name_en": "Tear of the Goddess", "short_zh": "眼泪" },
+    { "id": "VEST", "name_zh": "锁子甲", "name_en": "Chain Vest", "short_zh": "护甲" },
+    { "id": "CLOAK", "name_zh": "负极斗篷", "name_en": "Negatron Cloak", "short_zh": "魔抗" },
+    { "id": "BELT", "name_zh": "巨人腰带", "name_en": "Giant's Belt", "short_zh": "腰带" },
+    { "id": "GLOVE", "name_zh": "拳套", "name_en": "Sparring Gloves", "short_zh": "拳套" }
+  ],
+  "completed_items": [
+    { "id": "Deathblade", "name_zh": "锐利之刃", "name_en": "Deathblade", "components": ["BF", "BF"], "early_slam": 75, "tags": ["AD"] },
+    { "id": "GiantSlayer", "name_zh": "巨人杀手", "name_en": "Giant Slayer", "components": ["BF", "BOW"], "early_slam": 80, "tags": ["AD", "AP"] },
+    { "id": "HextechGunblade", "name_zh": "海克斯科技枪刃", "name_en": "Hextech Gunblade", "components": ["BF", "ROD"], "early_slam": 78, "tags": ["AP", "SUSTAIN"] },
+    { "id": "SpearOfShojin", "name_zh": "朔极之矛", "name_en": "Spear of Shojin", "components": ["BF", "TEAR"], "early_slam": 92, "tags": ["AP", "MANA"] },
+    { "id": "EdgeOfNight", "name_zh": "夜之锋刃", "name_en": "Edge of Night", "components": ["BF", "VEST"], "early_slam": 72, "tags": ["AD", "FIGHTER"] },
+    { "id": "Bloodthirster", "name_zh": "饮血剑", "name_en": "Bloodthirster", "components": ["BF", "CLOAK"], "early_slam": 84, "tags": ["FIGHTER", "SUSTAIN"] },
+    { "id": "SteraksGage", "name_zh": "斯特拉克的挑战护手", "name_en": "Sterak's Gage", "components": ["BF", "BELT"], "early_slam": 82, "tags": ["FIGHTER", "TANK"] },
+    { "id": "InfinityEdge", "name_zh": "无尽之刃", "name_en": "Infinity Edge", "components": ["BF", "GLOVE"], "early_slam": 88, "tags": ["AD"] },
+    { "id": "RedBuff", "name_zh": "红霸符", "name_en": "Red Buff", "components": ["BOW", "BOW"], "early_slam": 86, "tags": ["AD", "UTILITY"] },
+    { "id": "GuinsoosRageblade", "name_zh": "鬼索的狂暴之刃", "name_en": "Guinsoo's Rageblade", "components": ["BOW", "ROD"], "early_slam": 95, "tags": ["AD", "AP"] },
+    { "id": "VoidStaff", "name_zh": "虚空之杖", "name_en": "Void Staff", "components": ["BOW", "TEAR"], "early_slam": 76, "tags": ["AP", "UTILITY"] },
+    { "id": "TitansResolve", "name_zh": "泰坦的坚决", "name_en": "Titan's Resolve", "components": ["BOW", "VEST"], "early_slam": 85, "tags": ["FIGHTER"] },
+    { "id": "KrakenFury", "name_zh": "海妖之怒", "name_en": "Kraken's Fury", "components": ["BOW", "CLOAK"], "early_slam": 78, "tags": ["AD"] },
+    { "id": "NashorsTooth", "name_zh": "纳什之牙", "name_en": "Nashor's Tooth", "components": ["BOW", "BELT"], "early_slam": 83, "tags": ["AP"] },
+    { "id": "LastWhisper", "name_zh": "最后的轻语", "name_en": "Last Whisper", "components": ["BOW", "GLOVE"], "early_slam": 84, "tags": ["AD", "UTILITY"] },
+    { "id": "RabadonsDeathcap", "name_zh": "灭世者的死亡之帽", "name_en": "Rabadon's Deathcap", "components": ["ROD", "ROD"], "early_slam": 82, "tags": ["AP"] },
+    { "id": "ArchangelsStaff", "name_zh": "大天使之杖", "name_en": "Archangel's Staff", "components": ["ROD", "TEAR"], "early_slam": 80, "tags": ["AP"] },
+    { "id": "Crownguard", "name_zh": "冕卫", "name_en": "Crownguard", "components": ["ROD", "VEST"], "early_slam": 85, "tags": ["TANK", "AP"] },
+    { "id": "IonicSpark", "name_zh": "离子火花", "name_en": "Ionic Spark", "components": ["ROD", "CLOAK"], "early_slam": 88, "tags": ["TANK", "UTILITY"] },
+    { "id": "Morellonomicon", "name_zh": "莫雷洛秘典", "name_en": "Morellonomicon", "components": ["ROD", "BELT"], "early_slam": 84, "tags": ["AP", "UTILITY"] },
+    { "id": "JeweledGauntlet", "name_zh": "珠光护手", "name_en": "Jeweled Gauntlet", "components": ["ROD", "GLOVE"], "early_slam": 89, "tags": ["AP"] },
+    { "id": "BlueBuff", "name_zh": "蓝霸符", "name_en": "Blue Buff", "components": ["TEAR", "TEAR"], "early_slam": 81, "tags": ["AP", "MANA"] },
+    { "id": "ProtectorsVow", "name_zh": "圣盾使的誓约", "name_en": "Protector's Vow", "components": ["TEAR", "VEST"], "early_slam": 84, "tags": ["TANK"] },
+    { "id": "AdaptiveHelm", "name_zh": "适应性头盔", "name_en": "Adaptive Helm", "components": ["TEAR", "CLOAK"], "early_slam": 86, "tags": ["TANK", "MANA"] },
+    { "id": "SpiritVisage", "name_zh": "振奋盔甲", "name_en": "Spirit Visage", "components": ["TEAR", "BELT"], "early_slam": 82, "tags": ["TANK"] },
+    { "id": "HandOfJustice", "name_zh": "正义之手", "name_en": "Hand of Justice", "components": ["TEAR", "GLOVE"], "early_slam": 85, "tags": ["FIGHTER", "AD", "AP"] },
+    { "id": "BrambleVest", "name_zh": "棘刺背心", "name_en": "Bramble Vest", "components": ["VEST", "VEST"], "early_slam": 80, "tags": ["TANK"] },
+    { "id": "GargoyleStoneplate", "name_zh": "石像鬼石板甲", "name_en": "Gargoyle Stoneplate", "components": ["VEST", "CLOAK"], "early_slam": 91, "tags": ["TANK"] },
+    { "id": "SunfireCape", "name_zh": "日炎斗篷", "name_en": "Sunfire Cape", "components": ["VEST", "BELT"], "early_slam": 94, "tags": ["TANK", "UTILITY"] },
+    { "id": "SteadfastHeart", "name_zh": "坚定之心", "name_en": "Steadfast Heart", "components": ["VEST", "GLOVE"], "early_slam": 83, "tags": ["TANK"] },
+    { "id": "DragonsClaw", "name_zh": "巨龙之爪", "name_en": "Dragon's Claw", "components": ["CLOAK", "CLOAK"], "early_slam": 81, "tags": ["TANK"] },
+    { "id": "Evenshroud", "name_zh": "薄暮法袍", "name_en": "Evenshroud", "components": ["CLOAK", "BELT"], "early_slam": 89, "tags": ["TANK", "UTILITY"] },
+    { "id": "Quicksilver", "name_zh": "水银", "name_en": "Quicksilver", "components": ["CLOAK", "GLOVE"], "early_slam": 74, "tags": ["FIGHTER", "AD"] },
+    { "id": "WarmogsArmor", "name_zh": "狂徒铠甲", "name_en": "Warmog's Armor", "components": ["BELT", "BELT"], "early_slam": 93, "tags": ["TANK"] },
+    { "id": "StrikersFlail", "name_zh": "强袭者的链枷", "name_en": "Striker's Flail", "components": ["BELT", "GLOVE"], "early_slam": 87, "tags": ["AD", "AP"] },
+    { "id": "ThiefsGloves", "name_zh": "窃贼手套", "name_en": "Thief's Gloves", "components": ["GLOVE", "GLOVE"], "early_slam": 86, "tags": ["UTILITY"] }
+  ],
+  "augments": [
+    { "id": "barons_lair", "name_zh": "纳什男爵之巢", "name_en": "Baron's Lair", "aliases": ["男爵之巢", "纳什之巢", "Barons Lair"], "tier": "S", "category": "COMBAT", "avp_by_stage": { "2-1": 3.82, "3-2": 3.88, "4-2": 3.95 }, "note": "全能肉装与持久战增伤，任何阵容必拿" },
+    { "id": "level_up", "name_zh": "升级咯！", "name_en": "Level Up!", "aliases": ["升级咯", "升级洛", "Level Up"], "tier": "S", "category": "ECON", "avp_by_stage": { "2-1": 3.79, "3-2": 4.05, "4-2": 4.48 }, "note": "2-1顶级经济海克斯，直接走速8/速9" },
+    { "id": "booster_pack_plus", "name_zh": "补充包+", "name_en": "Booster Pack+", "aliases": ["补充包", "Booster Pack"], "tier": "S", "category": "ECON", "avp_by_stage": { "2-1": 3.98, "3-2": 3.91, "4-2": 4.10 }, "note": "直接给高费卡和经济，节奏极强" },
+    { "id": "booster_pack_plusplus", "name_zh": "补充包++", "name_en": "Booster Pack++", "aliases": ["补充包++", "Booster Pack++"], "tier": "S", "category": "ECON", "avp_by_stage": { "2-1": 4.00, "3-2": 3.95, "4-2": 3.84 }, "note": "4-2锁血神器，直接补5费战力" },
+    { "id": "portable_forge", "name_zh": "便携锻炉", "name_en": "Portable Forge", "aliases": ["便携锻炉", "锻炉", "Portable Forge"], "tier": "S", "category": "ITEMS", "avp_by_stage": { "2-1": 3.96, "3-2": 4.01, "4-2": 4.08 }, "note": "奥恩神器四选一，上限极高" },
+    { "id": "tacticians_kitchen", "name_zh": "小小英雄的厨房", "name_en": "Tactician's Kitchen", "aliases": ["战略家厨房", "厨房", "Tacticians Kitchen"], "tier": "S", "category": "TRAIT", "avp_by_stage": { "2-1": 3.89, "3-2": 3.97, "4-2": 4.18 }, "note": "给转职加后期自然之力，上限极高" },
+    { "id": "trait_tree", "name_zh": "羁绊树", "name_en": "The Trait Tree", "aliases": ["羁绊树+", "Trait Tree"], "tier": "S", "category": "TRAIT", "avp_by_stage": { "2-1": 3.92, "3-2": 4.12, "4-2": 4.35 }, "note": "三转职开高羁绊，2-1拿到直接定阵" },
+    { "id": "upward_mobility", "name_zh": "向上流动", "name_en": "Upward Mobility", "aliases": ["阶层跃升", "Upward Mobility"], "tier": "A", "category": "ECON", "avp_by_stage": { "2-1": 4.04, "3-2": 4.18, "4-2": 4.55 }, "note": "速8速9优质经济海克斯" },
+    { "id": "worth_the_wait", "name_zh": "物有所值", "name_en": "Worth the Wait", "aliases": ["值得等待", "Worth the Wait"], "tier": "A", "category": "REROLL", "avp_by_stage": { "2-1": 4.08, "3-2": 4.45, "4-2": 4.90 }, "note": "仅2-1拿，轻松追三星低费" },
+    { "id": "caretakers_favor", "name_zh": "看护者的恩惠", "name_en": "Caretaker's Favor", "aliases": ["看护者恩惠", "Caretakers Favor"], "tier": "A", "category": "ITEMS", "avp_by_stage": { "2-1": 4.09, "3-2": 4.22, "4-2": 4.65 }, "note": "5到8级持续给散件锻造器，装备极稳" },
+    { "id": "pandoras_items", "name_zh": "潘朵拉的装备", "name_en": "Pandora's Items", "aliases": ["潘多拉的装备", "潘朵拉装备", "Pandoras Items"], "tier": "A", "category": "ITEMS", "avp_by_stage": { "2-1": 4.22, "3-2": 4.26, "4-2": 4.40 }, "note": "保证神装，适合吃特定三件套的阵容" },
+    { "id": "calculated_loss", "name_zh": "利滚利/精密计算", "name_en": "Calculated Loss", "aliases": ["精密计算", "精打细算", "Calculated Loss"], "tier": "A", "category": "ECON", "avp_by_stage": { "2-1": 4.11, "3-2": 4.38, "4-2": 4.85 }, "note": "连败发育神技，2-1拿收益最大" },
+    { "id": "explosive_growth", "name_zh": "爆发式增长", "name_en": "Explosive Growth", "aliases": ["爆发增长", "Explosive Growth+"], "tier": "A", "category": "ECON", "avp_by_stage": { "2-1": 4.05, "3-2": 4.15, "4-2": 4.52 }, "note": "快速拉人口抢高费卡" },
+    { "id": "jeweled_lotus", "name_zh": "珠光莲花", "name_en": "Jeweled Lotus", "aliases": ["珠光莲花II", "Jeweled Lotus II"], "tier": "A", "category": "COMBAT", "avp_by_stage": { "2-1": 4.25, "3-2": 4.12, "4-2": 4.02 }, "note": "全队技能暴击，法系与多核阵容3-2/4-2优选" },
+    { "id": "ascension", "name_zh": "飞升", "name_en": "Ascension", "aliases": ["飞升", "Ascension"], "tier": "B", "category": "COMBAT", "avp_by_stage": { "2-1": 4.52, "3-2": 4.30, "4-2": 4.15 }, "note": "前排够硬的慢热阵容4-2可拿" },
+    { "id": "cybernetic_uplink", "name_zh": "源计划上行链路", "name_en": "Cybernetic Uplink", "aliases": ["源计划链路", "上行链路", "Cybernetic Uplink"], "tier": "A", "category": "COMBAT", "avp_by_stage": { "2-1": 4.28, "3-2": 4.16, "4-2": 4.09 }, "note": "通用战力回蓝，法系阵容优质" },
+    { "id": "big_grab_bag", "name_zh": "大百宝袋", "name_en": "Big Grab Bag", "aliases": ["百宝袋", "Big Grab Bag"], "tier": "A", "category": "ITEMS", "avp_by_stage": { "2-1": 4.14, "3-2": 4.19, "4-2": 4.24 }, "note": "三个散件加金币，前期连胜极强" },
+    { "id": "clear_mind", "name_zh": "清晰头脑", "name_en": "Clear Mind", "aliases": ["清晰头脑", "Clear Mind"], "tier": "A", "category": "ECON", "avp_by_stage": { "2-1": 4.06, "3-2": 4.35, "4-2": 4.95 }, "note": "2-1空备战席快速上8，中后期不建议拿" },
+    { "id": "cluttered_mind", "name_zh": "纷乱头脑", "name_en": "Cluttered Mind", "aliases": ["纷乱头脑", "Cluttered Mind"], "tier": "A", "category": "ECON", "avp_by_stage": { "2-1": 4.02, "3-2": 4.28, "4-2": 4.88 }, "note": "2-1填满备战席每回合白嫖经验，速8神器" },
+    { "id": "branching_out", "name_zh": "开枝散叶", "name_en": "Branching Out", "aliases": ["开枝散叶+", "Branching Out"], "tier": "A", "category": "TRAIT", "avp_by_stage": { "2-1": 4.15, "3-2": 4.25, "4-2": 4.45 }, "note": "随机转职加锻造器，前期灵活定阵" }
+  ],
+  "comps": [
+    {
+      "id": "pentakill_mordekaiser",
+      "name_zh": "五杀铁男 (Pentakill Mordekaiser)",
+      "tier": "S",
+      "avg_place": 4.15,
+      "playstyle": "FAST_8",
+      "core_units": [
+        { "name_zh": "莫德凯撒", "name_en": "Mordekaiser", "aliases": ["铁男"], "cost": 4, "is_carry": true },
+        { "name_zh": "约里克", "name_en": "Yorick", "aliases": ["掘墓"], "cost": 5, "is_carry": false },
+        { "name_zh": "佛耶戈", "name_en": "Viego", "aliases": ["破败王"], "cost": 4, "is_carry": true },
+        { "name_zh": "卡尔萨斯", "name_en": "Karthus", "aliases": ["死歌"], "cost": 4, "is_carry": false },
+        { "name_zh": "奥拉夫", "name_en": "Olaf", "aliases": ["狂战士"], "cost": 1, "is_carry": false },
+        { "name_zh": "凯尔", "name_en": "Kayle", "aliases": ["天使"], "cost": 2, "is_carry": false }
+      ],
+      "priority_items": ["Bloodthirster", "TitansResolve", "Crownguard", "SteraksGage", "IonicSpark", "WarmogsArmor"],
+      "tempo_rules": {
+        "2-1": "五杀或斗士打工，优先合日炎/饮血/泰坦保连胜",
+        "3-2": "拉6人口补羁绊，血量>65不D牌直接存钱",
+        "4-2": "拉8人口大搜二星莫德凯撒与佛耶戈锁血，后续上9补约里克"
+      }
+    },
+    {
+      "id": "choreographer_ahri",
+      "name_zh": "编舞阿狸 (Fast 8 Ahri)",
+      "tier": "S",
+      "avg_place": 4.18,
+      "playstyle": "FAST_8",
+      "core_units": [
+        { "name_zh": "阿狸", "name_en": "Ahri", "aliases": ["狐狸"], "cost": 4, "is_carry": true },
+        { "name_zh": "妮蔻", "name_en": "Neeko", "aliases": ["妮寇"], "cost": 3, "is_carry": false },
+        { "name_zh": "辛德拉", "name_en": "Syndra", "aliases": ["球女"], "cost": 4, "is_carry": false },
+        { "name_zh": "扎克", "name_en": "Zac", "aliases": ["生化魔人"], "cost": 4, "is_carry": false },
+        { "name_zh": "加里奥", "name_en": "Galio", "aliases": ["巨像"], "cost": 4, "is_carry": false },
+        { "name_zh": "萨勒芬妮", "name_en": "Seraphine", "aliases": ["芬妮"], "cost": 2, "is_carry": false }
+      ],
+      "priority_items": ["BlueBuff", "SpearOfShojin", "JeweledGauntlet", "NashorsTooth", "GargoyleStoneplate", "IonicSpark"],
+      "tempo_rules": {
+        "2-1": "用萨勒芬妮或低费法师带蓝霸符/青龙刀打工",
+        "3-2": "拉6人口保血量，优先做前排肉装与法穿离子火花",
+        "4-2": "拉8人口大搜二星阿狸与二星前排，成型即吃分"
+      }
+    },
+    {
+      "id": "classical_jhin",
+      "name_zh": "古典戏命师烬 (Fast 8 Jhin)",
+      "tier": "S",
+      "avg_place": 4.21,
+      "playstyle": "FAST_8",
+      "core_units": [
+        { "name_zh": "烬", "name_en": "Jhin", "aliases": ["戏命师"], "cost": 4, "is_carry": true },
+        { "name_zh": "锤石", "name_en": "Thresh", "aliases": ["魂锁典狱长"], "cost": 4, "is_carry": false },
+        { "name_zh": "弗拉基米尔", "name_en": "Vladimir", "aliases": ["吸血鬼"], "cost": 4, "is_carry": false },
+        { "name_zh": "梅尔", "name_en": "Mel", "aliases": ["梅尔"], "cost": 5, "is_carry": false },
+        { "name_zh": "奎桑提", "name_en": "K'Sante", "aliases": ["老黑"], "cost": 4, "is_carry": false }
+      ],
+      "priority_items": ["InfinityEdge", "LastWhisper", "GuinsoosRageblade", "GiantSlayer", "WarmogsArmor", "Evenshroud"],
+      "tempo_rules": {
+        "2-1": "物理打工牌带无尽/轻语过渡，优先做薄暮法袍减甲",
+        "3-2": "拉6稳血，吃满50利息规划4-2拉8",
+        "4-2": "拉8人口搜二星烬与锤石，成型后上9补梅尔提上限"
+      }
+    },
+    {
+      "id": "gufeng_xayah",
+      "name_zh": "古风霞 (Fast 8 Xayah)",
+      "tier": "S",
+      "avg_place": 4.19,
+      "playstyle": "FAST_8",
+      "core_units": [
+        { "name_zh": "霞", "name_en": "Xayah", "aliases": ["逆羽"], "cost": 4, "is_carry": true },
+        { "name_zh": "洛", "name_en": "Rakan", "aliases": ["幻翎"], "cost": 4, "is_carry": false },
+        { "name_zh": "慎", "name_en": "Shen", "aliases": ["腰子"], "cost": 3, "is_carry": false },
+        { "name_zh": "阿狸", "name_en": "Ahri", "aliases": ["狐狸"], "cost": 4, "is_carry": false },
+        { "name_zh": "内瑟斯", "name_en": "Nasus", "aliases": ["狗头"], "cost": 4, "is_carry": false }
+      ],
+      "priority_items": ["GuinsoosRageblade", "InfinityEdge", "StrikersFlail", "LastWhisper", "WarmogsArmor", "GargoyleStoneplate"],
+      "tempo_rules": {
+        "2-1": "攻速弓开局直接合羊刀打工，尽量走连胜",
+        "3-2": "6人口补高前排羁绊，不贪D牌",
+        "4-2": "拉8人口搜二星霞+二星洛/狗头锁血"
+      }
+    },
+    {
+      "id": "zeri_vladimir_fast9",
+      "name_zh": "九五泽丽吸血鬼 (Fast 9 Zeri)",
+      "tier": "S",
+      "avg_place": 3.98,
+      "playstyle": "FAST_9",
+      "core_units": [
+        { "name_zh": "泽丽", "name_en": "Zeri", "aliases": ["祖安花火"], "cost": 5, "is_carry": true },
+        { "name_zh": "弗拉基米尔", "name_en": "Vladimir", "aliases": ["吸血鬼"], "cost": 4, "is_carry": false },
+        { "name_zh": "蒙多医生", "name_en": "Dr. Mundo", "aliases": ["蒙多"], "cost": 4, "is_carry": false },
+        { "name_zh": "卢锡安", "name_en": "Lucian", "aliases": ["奥巴马"], "cost": 5, "is_carry": true },
+        { "name_zh": "加里奥", "name_en": "Galio", "aliases": ["巨像"], "cost": 4, "is_carry": false }
+      ],
+      "priority_items": ["GuinsoosRageblade", "RedBuff", "InfinityEdge", "WarmogsArmor", "SunfireCape", "DragonsClaw"],
+      "tempo_rules": {
+        "2-1": "有经济海克斯或天胡连胜才走九五，前期合日炎/羊刀直接压战力",
+        "3-2": "全力拉人口保血量，绝不在7级浪费经济",
+        "4-2": "8级小搜稳血即可，5-1必须拉9大搜二星泽丽与五费大核"
+      }
+    },
+    {
+      "id": "jazz_jinx",
+      "name_zh": "爵士金克丝 (Fast 8 Jazz Jinx)",
+      "tier": "A",
+      "avg_place": 4.30,
+      "playstyle": "FAST_8",
+      "core_units": [
+        { "name_zh": "金克丝", "name_en": "Jinx", "aliases": ["暴走萝莉"], "cost": 4, "is_carry": true },
+        { "name_zh": "悠米", "name_en": "Yuumi", "aliases": ["猫咪"], "cost": 3, "is_carry": false },
+        { "name_zh": "巴德", "name_en": "Bard", "aliases": ["星界游神"], "cost": 3, "is_carry": false },
+        { "name_zh": "艾克", "name_en": "Ekko", "aliases": ["时间刺客"], "cost": 3, "is_carry": false },
+        { "name_zh": "扎克", "name_en": "Zac", "aliases": ["生化魔人"], "cost": 4, "is_carry": false }
+      ],
+      "priority_items": ["GuinsoosRageblade", "SpearOfShojin", "InfinityEdge", "RedBuff", "GargoyleStoneplate", "Evenshroud"],
+      "tempo_rules": {
+        "2-1": "多羁绊打工，优先合羊刀或红霸符",
+        "3-2": "拉6人口拼多多羁绊吃爵士加成",
+        "4-2": "拉8搜二星金克丝并拼出尽量多的2件套羁绊"
+      }
+    },
+    {
+      "id": "reroll_qiyana",
+      "name_zh": "赌奇亚娜 (Lvl 6 Reroll Qiyana)",
+      "tier": "A",
+      "avg_place": 4.24,
+      "playstyle": "REROLL_6",
+      "core_units": [
+        { "name_zh": "奇亚娜", "name_en": "Qiyana", "aliases": ["元素女皇"], "cost": 2, "is_carry": true },
+        { "name_zh": "贾克斯", "name_en": "Jax", "aliases": ["武器"], "cost": 2, "is_carry": false },
+        { "name_zh": "艾克", "name_en": "Ekko", "aliases": ["时间刺客"], "cost": 3, "is_carry": false },
+        { "name_zh": "卡特琳娜", "name_en": "Katarina", "aliases": ["卡特"], "cost": 2, "is_carry": false },
+        { "name_zh": "佛耶戈", "name_en": "Viego", "aliases": ["破败王"], "cost": 4, "is_carry": false }
+      ],
+      "priority_items": ["Bloodthirster", "TitansResolve", "HandOfJustice", "EdgeOfNight", "SteraksGage"],
+      "tempo_rules": {
+        "2-1": "来3张以上奇亚娜且有战士装再定阵，前期存钱不升级",
+        "3-2": "拉6人口卡50利息慢D三星奇亚娜与贾克斯",
+        "4-2": "奇亚娜三星后立刻拉人口补高费羁绊"
+      }
+    },
+    {
+      "id": "reroll_ashe",
+      "name_zh": "重装寒冰 (Lvl 6 Reroll Ashe)",
+      "tier": "A",
+      "avg_place": 4.28,
+      "playstyle": "REROLL_6",
+      "core_units": [
+        { "name_zh": "艾希", "name_en": "Ashe", "aliases": ["寒冰"], "cost": 2, "is_carry": true },
+        { "name_zh": "内瑟斯", "name_en": "Nasus", "aliases": ["狗头"], "cost": 4, "is_carry": false },
+        { "name_zh": "盖伦", "name_en": "Garen", "aliases": ["德玛"], "cost": 2, "is_carry": false },
+        { "name_zh": "阿木木", "name_en": "Amumu", "aliases": ["木木"], "cost": 3, "is_carry": false },
+        { "name_zh": "瑟提", "name_en": "Sett", "aliases": ["腕豪"], "cost": 2, "is_carry": false }
+      ],
+      "priority_items": ["GuinsoosRageblade", "LastWhisper", "InfinityEdge", "WarmogsArmor", "GargoyleStoneplate", "SunfireCape"],
+      "tempo_rules": {
+        "2-1": "攻速开局且艾希数量多时玩，前期吃连败或连胜攒50金",
+        "3-2": "6人口卡50利息慢D三星艾希和三星前排",
+        "4-2": "艾希三星后上7/8补高重装与狗头"
+      }
+    },
+    {
+      "id": "reroll_kaisa_viego",
+      "name_zh": "7人口赌卡莎/佛耶戈 (Lvl 7 Reroll)",
+      "tier": "A",
+      "avg_place": 4.32,
+      "playstyle": "REROLL_7",
+      "core_units": [
+        { "name_zh": "卡莎", "name_en": "Kai'Sa", "aliases": ["虚空之女"], "cost": 3, "is_carry": true },
+        { "name_zh": "伊芙琳", "name_en": "Evelynn", "aliases": ["寡妇"], "cost": 3, "is_carry": false },
+        { "name_zh": "德莱文", "name_en": "Draven", "aliases": ["荣耀行刑官"], "cost": 3, "is_carry": false },
+        { "name_zh": "佛耶戈", "name_en": "Viego", "aliases": ["破败王"], "cost": 4, "is_carry": true },
+        { "name_zh": "斯维因", "name_en": "Swain", "aliases": ["乌鸦"], "cost": 3, "is_carry": false }
+      ],
+      "priority_items": ["SpearOfShojin", "InfinityEdge", "LastWhisper", "Bloodthirster", "SunfireCape", "WarmogsArmor"],
+      "tempo_rules": {
+        "2-1": "前期稳经济拉人口，优先做青龙刀或物理装",
+        "3-2": "6人口稳血，3-5或4-1拉7人口",
+        "4-2": "7人口卡50利息慢D三星卡莎与斯维因，血量低直接梭哈"
+      }
+    },
+    {
+      "id": "reroll_ziggs_neeko",
+      "name_zh": "KDA高能炸弹人 (Lvl 5/6 Reroll)",
+      "tier": "A",
+      "avg_place": 4.35,
+      "playstyle": "REROLL_5",
+      "core_units": [
+        { "name_zh": "吉格斯", "name_en": "Ziggs", "aliases": ["炸弹人"], "cost": 1, "is_carry": true },
+        { "name_zh": "妮蔻", "name_en": "Neeko", "aliases": ["妮寇"], "cost": 3, "is_carry": false },
+        { "name_zh": "莉莉娅", "name_en": "Lillia", "aliases": ["小鹿"], "cost": 1, "is_carry": false },
+        { "name_zh": "阿狸", "name_en": "Ahri", "aliases": ["狐狸"], "cost": 4, "is_carry": false },
+        { "name_zh": "萨勒芬妮", "name_en": "Seraphine", "aliases": ["芬妮"], "cost": 2, "is_carry": false }
+      ],
+      "priority_items": ["SpearOfShojin", "NashorsTooth", "JeweledGauntlet", "IonicSpark", "WarmogsArmor", "GargoyleStoneplate"],
+      "tempo_rules": {
+        "2-1": "开局白嫖4张以上吉格斯才赌，2阶段绝不按F升级",
+        "3-1": "4级大搜一波到30金找三星吉格斯，未出则5级卡50慢D",
+        "4-2": "三星后快速拉7/8开高K/DA补阿狸"
+      }
+    }
+  ]
+}
