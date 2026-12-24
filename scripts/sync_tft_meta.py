@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Automated TFT Meta Sync & Real High-Elo Match Aggregation Pipeline (v1.2).
-1. Fetches live patch metadata & bilingual champion/item/augment dictionaries from CommunityDragon.
-2. When RIOT_API_KEY is configured (e.g. via GitHub Secrets), queries Riot Official TFT APIs
-   (TFT-LEAGUE-V1 Challenger/Grandmaster + TFT-MATCH-V1) with polite rate-limit pacing to
-   compute REAL comp Average Placement (AVP), Top-4 rate, Win rate, Tier (S/A/B), and BiS items.
-   Note: Riot intentionally removed 'augments' from TFT-MATCH-V1 since Set 13, so augment stage
-   AVPs retain curated values while augment bilingual names stay synced from CommunityDragon.
-3. Enforces strict integrity gates before publishing meta/tft_meta_latest.json.
+Automated TFT Meta Sync & Real High-Elo Match Aggregation Pipeline (v1.3).
+1. Fetches live patch metadata & bilingual champion/trait/item/augment dictionaries from CommunityDragon.
+2. When RIOT_API_KEY is configured, queries Riot Official TFT APIs (TFT-LEAGUE-V1 + TFT-MATCH-V1)
+   with polite rate-limit pacing to compute REAL comp Average Placement (AVP), Top-4 rate, Win rate,
+   Tier (S/A/B), Core Units, and BiS items.
+3. Automatically discovers & synthesizes Top 10-12 live meta comps directly from Challenger/GM boards
+   whenever Riot's live Set differs from or outgrows the bundled curated list — zero manual set updates needed!
+4. Enforces strict integrity gates before publishing meta/tft_meta_latest.json.
 """
 
 from __future__ import annotations
@@ -27,7 +27,6 @@ from typing import Any
 USER_AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 CDRAGON_VERSION_URL = "https://raw.communitydragon.org/latest/content-metadata.json"
 CDRAGON_ZH_TFT_URL = "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json"
-CDRAGON_EN_TFT_URL = "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_META_PATH = ROOT_DIR / "app" / "src" / "main" / "assets" / "tft_meta_default.json"
@@ -52,7 +51,6 @@ PLATFORM_TO_REGIONAL = {
     "vn2": "sea",
 }
 
-# Maps Riot TFT_Item_* API names to TFTHelper completed_items IDs
 RIOT_ITEM_ALIAS_MAP = {
     "tft_item_infinityedge": "InfinityEdge",
     "tft_item_bloodthirster": "Bloodthirster",
@@ -115,7 +113,7 @@ def fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 1
 
 
 class RiotTftClient:
-    """Rate-limit-safe Riot Official TFT API client (designed for free Personal API Keys: 100 req / 2 min)."""
+    """Rate-limit-safe Riot Official TFT API client (100 req / 2 min for Personal/Dev keys)."""
 
     def __init__(self, api_key: str, platform: str = "na1", regional: str | None = None, pace_sec: float = 1.25):
         self.api_key = api_key.strip()
@@ -185,7 +183,6 @@ def normalize_riot_item_id(raw_item: str, valid_item_ids: set[str]) -> str | Non
     low = raw_item.lower().strip()
     if low in RIOT_ITEM_ALIAS_MAP and RIOT_ITEM_ALIAS_MAP[low] in valid_item_ids:
         return RIOT_ITEM_ALIAS_MAP[low]
-    # Fallback: strip TFT_Item_ prefix and compare case-insensitively
     stripped = re.sub(r"^tft\d*_item_", "", low)
     for vid in valid_item_ids:
         if vid.lower() == stripped:
@@ -193,39 +190,67 @@ def normalize_riot_item_id(raw_item: str, valid_item_ids: set[str]) -> str | Non
     return None
 
 
-def strip_champion_prefix(character_id: str) -> str:
-    """Converts 'TFT19_Mordekaiser' -> 'Mordekaiser'."""
-    if "_" in character_id:
-        return character_id.split("_", 1)[1]
-    return character_id
+def strip_prefix(api_name: str) -> str:
+    """Converts 'TFT16_Mordekaiser' or 'Set16_Invoker' -> 'Mordekaiser' / 'Invoker'."""
+    if "_" in api_name:
+        return api_name.split("_", 1)[1]
+    return api_name
 
 
-def build_cdragon_champion_map(zh_tft: dict | None) -> dict[str, dict[str, Any]]:
-    """Returns map keyed by lowercase character_id and lowercase short name -> {name_zh, name_en, cost}."""
+def build_cdragon_dictionaries(zh_tft: dict | None) -> tuple[dict[str, dict[str, Any]], dict[str, str], str | None]:
+    """
+    Extracts from CommunityDragon zh_cn.json:
+    - champ_map: lowercase apiName & shortName -> {name_zh, name_en, cost}
+    - trait_map: lowercase apiName & shortName -> name_zh
+    - latest_set_name: Chinese name of the latest numeric set (if available)
+    """
     champ_map: dict[str, dict[str, Any]] = {}
+    trait_map: dict[str, str] = {}
+    latest_set_name: str | None = None
+
     if not isinstance(zh_tft, dict):
-        return champ_map
-    sets = zh_tft.get("sets", {})
-    if not isinstance(sets, dict):
-        return champ_map
-    # Pick highest numeric set key
-    numeric_keys = [int(k) for k in sets.keys() if str(k).isdigit()]
-    if not numeric_keys:
-        return champ_map
-    latest_set = sets[str(max(numeric_keys))]
-    for ch in latest_set.get("champions", []):
-        if not isinstance(ch, dict):
-            continue
-        api_name = str(ch.get("apiName", "")).strip()
-        zh_name = str(ch.get("name", "")).strip()
-        cost = int(ch.get("cost", 1) or 1)
-        if not api_name or not zh_name:
-            continue
-        en_short = strip_champion_prefix(api_name)
-        info = {"name_zh": zh_name, "name_en": en_short, "cost": cost}
-        champ_map[api_name.lower()] = info
-        champ_map[en_short.lower()] = info
-    return champ_map
+        return champ_map, trait_map, latest_set_name
+
+    # Collect across setData (modern CDragon format) AND sets dict (legacy format)
+    set_entries: list[dict] = []
+    if isinstance(zh_tft.get("setData"), list):
+        set_entries.extend([s for s in zh_tft["setData"] if isinstance(s, dict)])
+    if isinstance(zh_tft.get("sets"), dict):
+        for k, v in zh_tft["sets"].items():
+            if isinstance(v, dict):
+                v_copy = dict(v)
+                if "number" not in v_copy and str(k).isdigit():
+                    v_copy["number"] = int(k)
+                set_entries.append(v_copy)
+
+    # Sort by set number ascending so latest set wins on short-name collisions
+    set_entries.sort(key=lambda s: int(s.get("number", 0) or 0))
+    for s in set_entries:
+        if s.get("name"):
+            latest_set_name = str(s["name"])
+        for ch in s.get("champions", []):
+            if not isinstance(ch, dict):
+                continue
+            api_name = str(ch.get("apiName", "")).strip()
+            zh_name = str(ch.get("name", "")).strip()
+            cost = int(ch.get("cost", 1) or 1)
+            if not api_name or not zh_name or cost > 7:
+                continue
+            en_short = strip_prefix(api_name)
+            info = {"name_zh": zh_name, "name_en": en_short, "cost": cost}
+            champ_map[api_name.lower()] = info
+            champ_map[en_short.lower()] = info
+
+        for tr in s.get("traits", []):
+            if not isinstance(tr, dict):
+                continue
+            api_name = str(tr.get("apiName", "")).strip()
+            zh_name = str(tr.get("name", "")).strip()
+            if api_name and zh_name:
+                trait_map[api_name.lower()] = zh_name
+                trait_map[strip_prefix(api_name).lower()] = zh_name
+
+    return champ_map, trait_map, latest_set_name
 
 
 def enrich_aliases_from_cdragon(meta: dict, zh_data: dict) -> int:
@@ -253,44 +278,158 @@ def enrich_aliases_from_cdragon(meta: dict, zh_data: dict) -> int:
     return added
 
 
+def _synthesize_live_comps(
+    clusters: dict[str, dict[str, Any]],
+    champ_map: dict[str, dict[str, Any]],
+    trait_map: dict[str, str],
+    min_boards: int = 4,
+    max_comps: int = 12,
+) -> list[dict[str, Any]]:
+    """Builds complete, schema-compliant CompInfo dicts directly from real Challenger/GM board clusters."""
+    eligible = [b for b in clusters.values() if len(b["placements"]) >= min_boards]
+    eligible.sort(key=lambda b: (len(b["placements"]), -sum(b["placements"]) / len(b["placements"])), reverse=True)
+
+    synthesized: list[dict[str, Any]] = []
+    for bucket in eligible[:max_comps]:
+        pls = bucket["placements"]
+        n = len(pls)
+        avp = round(sum(pls) / n, 2)
+        top4 = round(sum(1 for x in pls if x <= 4) / n * 100, 1)
+        win = round(sum(1 for x in pls if x == 1) / n * 100, 1)
+        tier = "S" if avp <= 4.15 else ("A" if avp <= 4.55 else "B")
+
+        trait_api = bucket["trait_api"]
+        trait_en = strip_prefix(trait_api)
+        trait_zh = trait_map.get(trait_api.lower()) or trait_map.get(trait_en.lower()) or trait_en
+
+        carry_api = bucket["carry_api"]
+        carry_en = strip_prefix(carry_api)
+        carry_info = champ_map.get(carry_api.lower()) or champ_map.get(carry_en.lower())
+        carry_zh = carry_info["name_zh"] if carry_info else carry_en
+
+        # Infer playstyle from average board level & 3-star low-cost carry ratio
+        avg_level = sum(bucket["levels"]) / len(bucket["levels"]) if bucket["levels"] else 8.0
+        reroll_ratio = bucket["reroll_hits"] / n
+        if reroll_ratio >= 0.45:
+            playstyle = "REROLL_6" if avg_level < 7.3 else "REROLL_7"
+        elif avg_level >= 8.7:
+            playstyle = "FAST_9"
+        else:
+            playstyle = "FAST_8"
+
+        # Build top 6 most-frequent core units on this board
+        core_units = []
+        for unit_api, _cnt in bucket["units"].most_common(6):
+            u_en = strip_prefix(unit_api)
+            u_info = champ_map.get(unit_api.lower()) or champ_map.get(u_en.lower())
+            u_zh = u_info["name_zh"] if u_info else u_en
+            u_cost = int(u_info["cost"]) if u_info else int(bucket["unit_costs"].get(unit_api, 3))
+            core_units.append({
+                "name_zh": u_zh,
+                "name_en": u_en,
+                "cost": max(1, min(5, u_cost)),
+                "aliases": [u_en],
+            })
+
+        priority_items = [it for it, _ in bucket["items"].most_common(6)]
+        if len(priority_items) < 3:
+            for fallback_it in ("GuinsoosRageblade", "WarmogsArmor", "InfinityEdge", "BlueBuff"):
+                if fallback_it not in priority_items:
+                    priority_items.append(fallback_it)
+                if len(priority_items) >= 4:
+                    break
+
+        low_cost_units = [u["name_zh"] for u in core_units if u["cost"] <= 3][:3]
+        early_board = (
+            f"前期围绕「{trait_zh}」+ {'/'.join(low_cost_units)} 过渡保血，优先给打工卡穿戴主C成装"
+            if low_cost_units
+            else f"前期凑「{trait_zh}」低费羁绊+2前排打工稳血，留核心装备给 {carry_zh}"
+        )
+        positioning_tip = f"高费前排顶第一排吸收伤害，核心主C {carry_zh} 沉底对角位输出，防刺客与群体控制。"
+
+        tempo_rules = (
+            {
+                "2-1": "前期不按F升人口，优先吃满50金币利息",
+                "3-2": "拉6人口卡50利息慢D核心三星",
+                "4-2": "三星成型后拉人口补高费羁绊",
+            }
+            if playstyle.startswith("REROLL")
+            else {
+                "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+                "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+                "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9",
+            }
+        )
+
+        comp_id = re.sub(r"[^a-z0-9_]+", "_", f"live_{trait_en}_{carry_en}".lower()).strip("_")
+        synthesized.append({
+            "id": comp_id,
+            "name_zh": f"{trait_zh}{carry_zh} ({trait_en} {carry_en})",
+            "tier": tier,
+            "playstyle": playstyle,
+            "core_units": core_units,
+            "priority_items": priority_items,
+            "early_board": early_board,
+            "positioning_tip": positioning_tip,
+            "tempo_rules": tempo_rules,
+            "live_stats": {
+                "sample_boards": n,
+                "avg_placement": avp,
+                "top4_rate_pct": top4,
+                "win_rate_pct": win,
+            },
+        })
+
+    tier_rank = {"S": 0, "A": 1, "B": 2}
+    synthesized.sort(key=lambda c: (tier_rank.get(c["tier"], 1), c["live_stats"]["avg_placement"]))
+    return synthesized
+
+
 def aggregate_riot_matches(
     base_meta: dict,
     matches: list[dict],
     champ_map: dict[str, dict[str, Any]] | None = None,
+    trait_map: dict[str, str] | None = None,
     min_boards_to_update: int = 3,
 ) -> dict[str, Any]:
     """
     Aggregates real Riot TFT-MATCH-V1 match objects into live comp placement stats,
-    tier (S/A/B), and real BiS priority_items for matching curated comps, plus
-    surfaces newly emerging high-elo comps if enough boards cluster together.
+    tier (S/A/B), and real BiS priority_items.
+    If curated comps match >= 3 live comps, updates them in-place;
+    if Riot's live Set differs (e.g. new Set or different live patch), automatically
+    replaces comps with the top live Challenger/GM clusters synthesized from real matches!
     """
     champ_map = champ_map or {}
+    trait_map = trait_map or {}
     valid_item_ids = {it["id"] for it in base_meta.get("completed_items", [])}
     comps = base_meta.get("comps", [])
 
-    # Build normalized unit lookup for each curated comp
-    comp_unit_sets: dict[str, set[str]] = {}
+    comp_unit_matchers: dict[str, list[set[str]]] = {}
     for comp in comps:
-        names = set()
+        unit_groups: list[set[str]] = []
         for u in comp.get("core_units", []):
-            names.add(u.get("name_en", "").lower())
-            names.add(u.get("name_zh", "").lower())
+            g = {u.get("name_en", "").lower(), u.get("name_zh", "").lower()}
             for al in u.get("aliases", []):
-                names.add(al.lower())
-        names.discard("")
-        comp_unit_sets[comp["id"]] = names
+                g.add(al.lower())
+            g.discard("")
+            if g:
+                unit_groups.append(g)
+        comp_unit_matchers[comp["id"]] = unit_groups
 
     comp_placements: dict[str, list[int]] = defaultdict(list)
     comp_items: dict[str, Counter] = defaultdict(Counter)
-    unmatched_clusters: dict[str, dict[str, Any]] = {}
+    live_clusters: dict[str, dict[str, Any]] = {}
 
     total_ranked_boards = 0
+    detected_set_numbers: Counter = Counter()
+
     for match in matches:
         info = match.get("info", {})
-        # Accept ranked (1100) or unspecified in test fixtures
         queue_id = info.get("queue_id")
         if queue_id is not None and queue_id != 1100:
             continue
+        if info.get("tft_set_number"):
+            detected_set_numbers[int(info["tft_set_number"])] += 1
 
         for p in info.get("participants", []):
             placement = int(p.get("placement", 0) or 0)
@@ -303,11 +442,11 @@ def aggregate_riot_matches(
 
             board_unit_keys = set()
             board_items: list[str] = []
-            carry_candidates: list[tuple[int, int, str, int]] = []
+            carry_candidates: list[tuple[int, int, str, int, int]] = []
 
             for u in units:
                 cid = str(u.get("character_id", "")).strip()
-                short_en = strip_champion_prefix(cid)
+                short_en = strip_prefix(cid)
                 low_en = short_en.lower()
                 board_unit_keys.add(low_en)
                 if cid.lower() in champ_map:
@@ -323,14 +462,15 @@ def aggregate_riot_matches(
                 board_items.extend(norm_items)
 
                 rarity = int(u.get("rarity", 0) or 0)
-                tier = int(u.get("tier", 1) or 1)
-                carry_candidates.append((len(norm_items), rarity * 10 + tier, cid, rarity))
+                tier_star = int(u.get("tier", 1) or 1)
+                cost_est = rarity + 1 if rarity < 4 else (4 if rarity == 4 else 5)
+                carry_candidates.append((len(norm_items), cost_est * 10 + tier_star, cid, cost_est, tier_star))
 
-            # Match board against curated comps by maximum core unit overlap (>= 2 units)
+            # 1) Try matching curated comps (count distinct core units, never double-counting EN+ZH aliases)
             best_comp_id = None
             best_overlap = 0
-            for cid_key, u_set in comp_unit_sets.items():
-                overlap = len(board_unit_keys & u_set)
+            for cid_key, unit_groups in comp_unit_matchers.items():
+                overlap = sum(1 for g in unit_groups if (board_unit_keys & g))
                 if overlap > best_overlap:
                     best_overlap = overlap
                     best_comp_id = cid_key
@@ -339,27 +479,45 @@ def aggregate_riot_matches(
                 comp_placements[best_comp_id].append(placement)
                 for it_id in board_items:
                     comp_items[best_comp_id][it_id] += 1
-            else:
-                # Track unmatched boards by primary trait + top itemized carry
-                traits = [
-                    t for t in p.get("traits", [])
-                    if int(t.get("style", 0) or 0) >= 2
-                ]
-                traits.sort(key=lambda t: (int(t.get("style", 0)), int(t.get("num_units", 0))), reverse=True)
-                top_trait = strip_champion_prefix(str(traits[0]["name"])) if traits else "Flex"
-                carry_candidates.sort(reverse=True)
-                top_carry = strip_champion_prefix(carry_candidates[0][2]) if carry_candidates else "Carry"
-                cluster_key = f"{top_trait}_{top_carry}".lower()
-                bucket = unmatched_clusters.setdefault(
-                    cluster_key,
-                    {"trait": top_trait, "carry": top_carry, "placements": [], "units": Counter(), "items": Counter()},
-                )
-                bucket["placements"].append(placement)
-                for u in units:
-                    bucket["units"][strip_champion_prefix(str(u.get("character_id", "")))] += 1
-                for it_id in board_items:
-                    bucket["items"][it_id] += 1
 
+            # 2) Always build live set clusters (so any Set auto-discovers real top meta comps!)
+            traits = [t for t in p.get("traits", []) if int(t.get("style", 0) or 0) >= 1]
+            traits.sort(key=lambda t: (int(t.get("style", 0)), int(t.get("num_units", 0))), reverse=True)
+            top_trait_api = str(traits[0]["name"]) if traits else "Flex"
+            carry_candidates.sort(reverse=True)
+            top_carry_api = carry_candidates[0][2] if carry_candidates else "Carry"
+            top_carry_cost = carry_candidates[0][3] if carry_candidates else 4
+            top_carry_star = carry_candidates[0][4] if carry_candidates else 2
+
+            cluster_key = f"{strip_prefix(top_trait_api)}_{strip_prefix(top_carry_api)}".lower()
+            bucket = live_clusters.setdefault(
+                cluster_key,
+                {
+                    "trait_api": top_trait_api,
+                    "carry_api": top_carry_api,
+                    "placements": [],
+                    "levels": [],
+                    "reroll_hits": 0,
+                    "units": Counter(),
+                    "unit_costs": {},
+                    "items": Counter(),
+                },
+            )
+            bucket["placements"].append(placement)
+            if p.get("level"):
+                bucket["levels"].append(int(p["level"]))
+            if top_carry_star >= 3 and top_carry_cost <= 3:
+                bucket["reroll_hits"] += 1
+            for u in units:
+                u_api = str(u.get("character_id", "")).strip()
+                if u_api:
+                    bucket["units"][u_api] += 1
+                    r = int(u.get("rarity", 0) or 0)
+                    bucket["unit_costs"][u_api] = r + 1 if r < 4 else (4 if r == 4 else 5)
+            for it_id in board_items:
+                bucket["items"][it_id] += 1
+
+    # Update matched curated comps
     updated_comps = 0
     for comp in comps:
         cid_key = comp["id"]
@@ -380,19 +538,36 @@ def aggregate_riot_matches(
                 comp["priority_items"] = top_items
             updated_comps += 1
 
-    # Sort comps so S-tier & best live AVP appear first
-    tier_rank = {"S": 0, "A": 1, "B": 2}
-    comps.sort(
-        key=lambda c: (
-            tier_rank.get(c.get("tier", "A"), 1),
-            c.get("live_stats", {}).get("avg_placement", 4.30),
+    discovered_comps = 0
+    if updated_comps < 3 and total_ranked_boards >= 20:
+        # Live Set differs from curated list -> auto-discover real live meta comps!
+        synthesized = _synthesize_live_comps(
+            live_clusters,
+            champ_map=champ_map,
+            trait_map=trait_map,
+            min_boards=max(3, min_boards_to_update),
+            max_comps=12,
         )
-    )
+        if len(synthesized) >= 5:
+            base_meta["comps"] = synthesized
+            discovered_comps = len(synthesized)
+            if detected_set_numbers:
+                live_set_num = detected_set_numbers.most_common(1)[0][0]
+                base_meta["set_name"] = f"Set {live_set_num} (Live Challenger Meta)"
+    else:
+        tier_rank = {"S": 0, "A": 1, "B": 2}
+        comps.sort(
+            key=lambda c: (
+                tier_rank.get(c.get("tier", "A"), 1),
+                c.get("live_stats", {}).get("avg_placement", 4.30),
+            )
+        )
 
     return {
         "total_ranked_boards": total_ranked_boards,
         "updated_comps": updated_comps,
-        "unmatched_clusters": len(unmatched_clusters),
+        "discovered_comps": discovered_comps,
+        "total_clusters": len(live_clusters),
     }
 
 
@@ -419,7 +594,6 @@ def validate_meta(meta: dict) -> tuple[bool, str]:
 def main() -> int:
     base_meta = json.loads(DEFAULT_META_PATH.read_text(encoding="utf-8"))
 
-    # Step 1: CommunityDragon version & bilingual dictionary sync (free, no key needed)
     try:
         version_info = fetch_json(CDRAGON_VERSION_URL, timeout=10)
         live_version = str(version_info.get("version", "")).strip()
@@ -431,15 +605,15 @@ def main() -> int:
         print(f"[WARN] Could not reach CommunityDragon version endpoint ({exc}); keeping patch {base_meta['patch']}")
 
     champ_map: dict[str, dict[str, Any]] = {}
+    trait_map: dict[str, str] = {}
     try:
         zh_tft = fetch_json(CDRAGON_ZH_TFT_URL, timeout=15)
-        champ_map = build_cdragon_champion_map(zh_tft)
+        champ_map, trait_map, _ = build_cdragon_dictionaries(zh_tft)
         enriched = enrich_aliases_from_cdragon(base_meta, zh_tft)
-        print(f"[INFO] CommunityDragon zh_cn loaded ({len(champ_map)} champ keys, +{enriched} augment aliases)")
+        print(f"[INFO] CommunityDragon zh_cn loaded ({len(champ_map)} champ keys, {len(trait_map)} trait keys, +{enriched} augment aliases)")
     except Exception as exc:
         print(f"[INFO] Skipped CommunityDragon zh_cn sync ({exc}); using bundled bilingual aliases")
 
-    # Step 2: Riot Official TFT API high-elo match aggregation (when RIOT_API_KEY is set)
     riot_key = os.environ.get("RIOT_API_KEY", "").strip()
     if riot_key:
         platform = os.environ.get("RIOT_PLATFORM", "na1").strip().lower()
@@ -472,11 +646,17 @@ def main() -> int:
                 if m:
                     fetched_matches.append(m)
 
-            stats = aggregate_riot_matches(base_meta, fetched_matches, champ_map=champ_map)
+            stats = aggregate_riot_matches(
+                base_meta,
+                fetched_matches,
+                champ_map=champ_map,
+                trait_map=trait_map,
+            )
             print(
                 f"[OK] Riot API aggregated {len(fetched_matches)} matches "
                 f"({stats['total_ranked_boards']} Challenger/GM boards, "
-                f"updated {stats['updated_comps']} comps, {client.request_count} API calls)"
+                f"updated={stats['updated_comps']}, auto_discovered={stats['discovered_comps']}, "
+                f"{client.request_count} API calls)"
             )
         except Exception as exc:
             print(f"[WARN] Riot API aggregation skipped due to error ({exc}); keeping curated comp stats")
@@ -485,7 +665,6 @@ def main() -> int:
 
     base_meta["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Step 3: Strict Integrity Gate
     ok, reason = validate_meta(base_meta)
     if not ok:
         print(f"[ERROR] Integrity gate failed: {reason}", file=sys.stderr)
@@ -496,7 +675,7 @@ def main() -> int:
         json.dumps(base_meta, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] Synced & verified Patch {base_meta['patch']} (schema {base_meta.get('schema_version')}) -> {OUTPUT_META_PATH}")
+    print(f"[OK] Synced & verified Patch {base_meta['patch']} ({base_meta.get('set_name')}) -> {OUTPUT_META_PATH}")
     return 0
 
 
