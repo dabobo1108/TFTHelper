@@ -13,7 +13,9 @@ import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
+import android.media.AudioManager
 import android.media.ImageReader
+import android.media.ToneGenerator
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
@@ -33,6 +35,8 @@ import com.tfthelper.ui.MainActivity
 import com.tfthelper.ui.OverlayController
 import com.tfthelper.vision.FuzzyMatcher
 import com.tfthelper.vision.HudParser
+import com.tfthelper.vision.ImageHashUtil
+import com.tfthelper.vision.ItemIconMatcher
 import com.tfthelper.vision.LocalOcrEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,8 +50,11 @@ import kotlinx.coroutines.withContext
 
 /**
  * Android 14/15 compliant foreground MediaProjection service.
- * Keeps a single long-lived VirtualDisplay + ImageReader to avoid Android 14
- * single-use projection token errors, drawing frames strictly on demand.
+ * v1.1 upgrades:
+ * - Multi-region HUD parsing (TOP_BAR + GOLD_LEVEL + RIGHT_HP)
+ * - 64-bit dHash change-triggered shop rolldown scanning (220ms poll, zero wasted OCR on static frames)
+ * - Soft ToneGenerator audio cue on new core-unit shop hit
+ * - Direct on-card Augment badges + lightweight HSV left-bench component estimation
  */
 class ScreenCaptureService : Service(), OverlayController.Callbacks {
 
@@ -75,6 +82,7 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
     private var mediaProjection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
     private var imageReader: ImageReader? = null
+    private var toneGenerator: ToneGenerator? = null
     private var captureWidth = 1280
     private var captureHeight = 800
     private var rolldownJob: Job? = null
@@ -89,6 +97,7 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
         stateTracker = MatchStateTracker()
         vlmClient = VlmAdvisorClient()
         overlayController = OverlayController(this, this)
+        toneGenerator = runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 75) }.getOrNull()
         createNotificationChannel()
     }
 
@@ -117,7 +126,7 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
         if (resultCode == Activity.RESULT_OK && resultData != null) {
             setupMediaProjection(resultCode, resultData)
             overlayController.show(metaRepo.currentMeta.components)
-            refreshOverlayUi("已启动 · Patch ${metaRepo.currentMeta.patch}")
+            refreshOverlayUi("已启动 · Patch ${metaRepo.currentMeta.patch} (${roiManager.getGamePreset().labelZh})")
         } else {
             stopSelf()
         }
@@ -193,34 +202,57 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
         }
     }
 
+    private suspend fun readMultiRegionHud(frame: Bitmap): HudParser.ParsedHud {
+        val topRect = roiManager.getRect(RoiConfigManager.Region.TOP_BAR)
+        val goldRect = roiManager.getRect(RoiConfigManager.Region.GOLD_LEVEL)
+        val hpRect = roiManager.getRect(RoiConfigManager.Region.RIGHT_HP)
+
+        val topBmp = RoiConfigManager.cropNormalized(frame, topRect)
+        val goldBmp = RoiConfigManager.cropNormalized(frame, goldRect)
+        val hpBmp = RoiConfigManager.cropNormalized(frame, hpRect)
+        return try {
+            val topText = ocrEngine.recognizeText(topBmp)
+            val goldText = ocrEngine.recognizeText(goldBmp)
+            val hpText = ocrEngine.recognizeText(hpBmp)
+            val snapBefore = stateTracker.snapshot()
+            HudParser.parseMultiRegion(
+                topBarText = topText,
+                goldLevelText = goldText,
+                rightHpText = hpText,
+                fallbackHp = snapBefore.hp,
+                fallbackGold = snapBefore.gold,
+                fallbackLevel = snapBefore.level
+            )
+        } finally {
+            if (!topBmp.isRecycled) topBmp.recycle()
+            if (!goldBmp.isRecycled) goldBmp.recycle()
+            if (!hpBmp.isRecycled) hpBmp.recycle()
+        }
+    }
+
     override fun onAnalyzeAugments() {
         stateTracker.setMode(AssistantMode.AUGMENT)
         serviceScope.launch {
-            refreshOverlayUi("正在本地识别海克斯...")
+            refreshOverlayUi("正在本地识别海克斯并在卡牌上方贴标...")
             val frame = withContext(Dispatchers.Default) { captureLatestFrame() }
             if (frame == null) {
                 refreshOverlayUi("未获取到画面帧，请切回游戏后重试")
                 return@launch
             }
             try {
-                val augRect = roiManager.getRect(RoiConfigManager.Region.AUGMENTS)
-                val topRect = roiManager.getRect(RoiConfigManager.Region.TOP_BAR)
-
-                val topBmp = RoiConfigManager.cropNormalized(frame, topRect)
-                val topText = ocrEngine.recognizeText(topBmp)
-                topBmp.recycle()
-
-                val snapBefore = stateTracker.snapshot()
-                val hud = HudParser.parseTopBar(topText, snapBefore.hp, snapBefore.gold, snapBefore.level)
+                val hud = readMultiRegionHud(frame)
                 stateTracker.updateHud(hud.stage, hud.hp, hud.gold, hud.level)
 
+                val augRect = roiManager.getRect(RoiConfigManager.Region.AUGMENTS)
                 val slotTexts = ocrEngine.recognizeSlots(frame, augRect, 3)
                 val detected = slotTexts.mapIndexedNotNull { idx, txt ->
                     FuzzyMatcher.matchAugment(txt, metaRepo.currentMeta.augments)?.let { idx to it.augment }
                 }
                 val engine = RuleDecisionEngine(metaRepo.currentMeta)
-                lastAugmentResults = engine.rankAugments(detected, stateTracker.snapshot())
-                refreshOverlayUi("海克斯识别完成（命中 ${detected.size}/3）")
+                val ranked = engine.rankAugments(detected, stateTracker.snapshot())
+                lastAugmentResults = ranked
+                overlayController.updateAugmentBadges(augRect, ranked)
+                refreshOverlayUi("海克斯识别完成（命中 ${detected.size}/3，已贴标）")
             } finally {
                 if (!frame.isRecycled) frame.recycle()
             }
@@ -229,31 +261,40 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
 
     override fun onQuickAnalyzeAll() {
         serviceScope.launch {
-            refreshOverlayUi("正在分析状态栏与商店...")
+            refreshOverlayUi("正在分析多区状态栏、商店与左侧装备栏...")
             val frame = withContext(Dispatchers.Default) { captureLatestFrame() }
             if (frame == null) {
                 refreshOverlayUi("未获取到画面帧，请确认游戏在前台")
                 return@launch
             }
             try {
-                val topRect = roiManager.getRect(RoiConfigManager.Region.TOP_BAR)
-                val shopRect = roiManager.getRect(RoiConfigManager.Region.SHOP)
-
-                val topBmp = RoiConfigManager.cropNormalized(frame, topRect)
-                val topText = ocrEngine.recognizeText(topBmp)
-                topBmp.recycle()
-
-                val snapBefore = stateTracker.snapshot()
-                val hud = HudParser.parseTopBar(topText, snapBefore.hp, snapBefore.gold, snapBefore.level)
+                val hud = readMultiRegionHud(frame)
                 stateTracker.updateHud(hud.stage, hud.hp, hud.gold, hud.level)
 
+                val shopRect = roiManager.getRect(RoiConfigManager.Region.SHOP)
                 val shopTexts = ocrEngine.recognizeSlots(frame, shopRect, 5)
                 val foundUnits = FuzzyMatcher.matchAllUnitsInText(
                     shopTexts.joinToString(" "),
                     metaRepo.currentMeta.comps
                 )
                 stateTracker.addObservedUnits(foundUnits)
-                refreshOverlayUi("分析完成 · 识别英雄 ${foundUnits.size} 个")
+
+                // Lightweight HSV estimation of left item bench (only auto-fills if user hasn't entered components yet)
+                val itemsRect = roiManager.getRect(RoiConfigManager.Region.ITEMS)
+                val itemsBmp = RoiConfigManager.cropNormalized(frame, itemsRect)
+                val detectedComps = try {
+                    withContext(Dispatchers.Default) {
+                        ItemIconMatcher.estimateComponentsFromBench(itemsBmp)
+                    }
+                } finally {
+                    if (!itemsBmp.isRecycled) itemsBmp.recycle()
+                }
+                val beforeCount = stateTracker.snapshot().ownedComponents.size
+                stateTracker.mergeDetectedComponents(detectedComps)
+                val addedComps = stateTracker.snapshot().ownedComponents.size - beforeCount
+
+                val compSuffix = if (addedComps > 0) " · 估测散件${addedComps}件" else ""
+                refreshOverlayUi("分析完成 · 识别英雄 ${foundUnits.size} 个$compSuffix")
             } finally {
                 if (!frame.isRecycled) frame.recycle()
             }
@@ -280,30 +321,53 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
             stateTracker.setLockedComp(lockedComp.id)
         }
         stateTracker.setMode(AssistantMode.ROLLDOWN)
-        refreshOverlayUi("盯牌已开：正在高亮【${lockedComp.nameZh.substringBefore(" ")}】核心卡")
+        refreshOverlayUi("盯牌已开（dHash瞬时触发）：高亮【${lockedComp.nameZh.substringBefore(" ")}】核心卡")
 
         rolldownJob = serviceScope.launch {
+            var lastShopHash: Long? = null
+            var lastMatchedSlots: Set<Int> = emptySet()
+
             while (isActive) {
                 val frame = withContext(Dispatchers.Default) { captureLatestFrame() }
                 if (frame != null) {
                     try {
                         val shopRect = roiManager.getRect(RoiConfigManager.Region.SHOP)
-                        val slotTexts = ocrEngine.recognizeSlots(frame, shopRect, 5)
-                        val activeComp = metaRepo.currentMeta.comps.find { it.id == stateTracker.snapshot().lockedCompId }
-                            ?: lockedComp
-                        val matched = mutableMapOf<Int, String>()
-                        slotTexts.forEachIndexed { idx, txt ->
-                            val unit = FuzzyMatcher.matchShopUnit(txt, activeComp.coreUnits)
-                            if (unit != null) {
-                                matched[idx] = unit.nameZh
-                            }
+                        val shopBmp = RoiConfigManager.cropNormalized(frame, shopRect)
+                        val currentHash = try {
+                            withContext(Dispatchers.Default) { ImageHashUtil.computeDHash(shopBmp) }
+                        } finally {
+                            if (!shopBmp.isRecycled) shopBmp.recycle()
                         }
-                        overlayController.updateShopHighlights(shopRect, matched)
+
+                        // Skip OCR completely when the shop pixels haven't changed (saves CPU/battery)
+                        if (ImageHashUtil.hasMeaningfulChange(lastShopHash, currentHash, threshold = 5)) {
+                            lastShopHash = currentHash
+                            val slotTexts = ocrEngine.recognizeSlots(frame, shopRect, 5)
+                            val currentSnap = stateTracker.snapshot()
+                            val activeComp = metaRepo.currentMeta.comps.find { it.id == currentSnap.lockedCompId }
+                                ?: lockedComp
+                            val matched = mutableMapOf<Int, String>()
+                            slotTexts.forEachIndexed { idx, txt ->
+                                val unit = FuzzyMatcher.matchShopUnit(txt, activeComp.coreUnits)
+                                if (unit != null) {
+                                    matched[idx] = unit.nameZh
+                                }
+                            }
+                            overlayController.updateShopHighlights(shopRect, matched)
+
+                            // Play subtle audio ping when a new target card appears in the shop
+                            if (currentSnap.soundEnabled && matched.isNotEmpty() && matched.keys != lastMatchedSlots) {
+                                runCatching {
+                                    toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, 110)
+                                }
+                            }
+                            lastMatchedSlots = matched.keys.toSet()
+                        }
                     } finally {
                         if (!frame.isRecycled) frame.recycle()
                     }
                 }
-                delay(650)
+                delay(220)
             }
         }
     }
@@ -371,6 +435,28 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
         refreshOverlayUi("目标阵容：$label")
     }
 
+    override fun onToggleContested() {
+        val snap = stateTracker.snapshot()
+        val engine = RuleDecisionEngine(metaRepo.currentMeta)
+        val targetId = snap.lockedCompId ?: engine.recommendComps(snap, 1).firstOrNull()?.comp?.id ?: return
+        val compName = metaRepo.currentMeta.comps.find { it.id == targetId }?.nameZh?.substringBefore(" ") ?: targetId
+        val nowContested = stateTracker.toggleContested(targetId)
+        refreshOverlayUi(
+            if (nowContested) "已标记【$compName】有同行，自动降权推荐其他变阵"
+            else "已取消【$compName】同行标记"
+        )
+    }
+
+    override fun onToggleSound() {
+        val enabled = stateTracker.toggleSound()
+        refreshOverlayUi(if (enabled) "盯牌命中提示音已开启" else "盯牌命中提示音已静音")
+    }
+
+    override fun onClearBadges() {
+        overlayController.clearAllBadges()
+        refreshOverlayUi("已清除屏幕贴标与高亮框")
+    }
+
     override fun onAddComponent(componentId: String) {
         stateTracker.addComponent(componentId)
         val compName = metaRepo.currentMeta.components.find { it.id == componentId }?.shortZh ?: componentId
@@ -385,7 +471,7 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
 
     override fun onResetMatch() {
         rolldownJob?.cancel()
-        overlayController.clearShopHighlights()
+        overlayController.clearAllBadges()
         lastAugmentResults = null
         stateTracker.resetNewMatch()
         refreshOverlayUi("已重置为新对局（2-1）")
@@ -428,6 +514,8 @@ class ScreenCaptureService : Service(), OverlayController.Callbacks {
         serviceScope.cancel()
         overlayController.hide()
         ocrEngine.close()
+        runCatching { toneGenerator?.release() }
+        toneGenerator = null
         releaseProjection()
         super.onDestroy()
     }

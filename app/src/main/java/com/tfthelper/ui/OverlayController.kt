@@ -18,7 +18,6 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.tfthelper.capture.RoiConfigManager
 import com.tfthelper.data.models.AssistantMode
 import com.tfthelper.data.models.CompInfo
 import com.tfthelper.data.models.ItemComponent
@@ -30,7 +29,9 @@ import kotlin.math.abs
 /**
  * Manages two lightweight overlay windows on the Android tablet:
  * 1. Draggable tactical floating pill & expandable compact advice panel
- * 2. Non-touchable transparent Shop Rolldown Highlight layer (draws glowing green boxes on core units)
+ * 2. Non-touchable full-screen Direct Visual Overlay layer drawing:
+ *    - Glowing green boxes on matching Shop Rolldown units
+ *    - Direct On-Card Augment Badges (必拿 / 推荐 / 刷新 + AVP) right above the 3 augment cards
  */
 class OverlayController(
     private val context: Context,
@@ -43,6 +44,9 @@ class OverlayController(
         fun onRequestAiAdvice()
         fun onCycleStreak()
         fun onCycleLockedComp()
+        fun onToggleContested()
+        fun onToggleSound()
+        fun onClearBadges()
         fun onAddComponent(componentId: String)
         fun onMarkItemCrafted(itemId: String, components: List<String>)
         fun onResetMatch()
@@ -55,7 +59,7 @@ class OverlayController(
     private var rootParams: WindowManager.LayoutParams? = null
     private var pillContainer: LinearLayout? = null
     private var panelContainer: LinearLayout? = null
-    private var shopHighlightView: ShopHighlightOverlayView? = null
+    private var directOverlayView: DirectOverlayCanvasView? = null
 
     private var isExpanded = false
     private var isRolldownActive = false
@@ -66,10 +70,13 @@ class OverlayController(
     private var tvActionDetail: TextView? = null
     private var tvItemsBlock: TextView? = null
     private var tvCompsBlock: TextView? = null
+    private var tvTransitionBlock: TextView? = null
     private var tvAugmentsBlock: TextView? = null
     private var tvStatusFooter: TextView? = null
     private var btnStreak: TextView? = null
     private var btnLockComp: TextView? = null
+    private var btnContested: TextView? = null
+    private var btnSound: TextView? = null
     private var btnRolldown: TextView? = null
     private var craftQuickContainer: LinearLayout? = null
 
@@ -156,8 +163,8 @@ class OverlayController(
         rootParams = params
         windowManager.addView(container, params)
 
-        // Add non-touchable full-screen shop highlight overlay
-        val highlight = ShopHighlightOverlayView(context)
+        // Add non-touchable full-screen direct visual overlay (Shop Boxes + Augment Card Badges)
+        val overlayCanvas = DirectOverlayCanvasView(context)
         val hlParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -167,8 +174,8 @@ class OverlayController(
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         )
-        shopHighlightView = highlight
-        windowManager.addView(highlight, hlParams)
+        directOverlayView = overlayCanvas
+        windowManager.addView(overlayCanvas, hlParams)
     }
 
     private fun buildTacticalPanel(components: List<ItemComponent>): LinearLayout {
@@ -176,7 +183,7 @@ class OverlayController(
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(10), dp(12), dp(10))
             background = roundedDrawable(0xF00F141E.toInt(), 0xFF334155.toInt(), dp(14).toFloat(), dp(1))
-            layoutParams = LinearLayout.LayoutParams(dp(330), LinearLayout.LayoutParams.WRAP_CONTENT)
+            layoutParams = LinearLayout.LayoutParams(dp(344), LinearLayout.LayoutParams.WRAP_CONTENT)
         }
 
         // Header row
@@ -185,9 +192,9 @@ class OverlayController(
             gravity = Gravity.CENTER_VERTICAL
         }
         val title = TextView(context).apply {
-            text = "云顶棋路助手"
+            text = "云顶棋路助手 v1.1"
             setTextColor(0xFFE2B75B.toInt())
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             setTypeface(typeface, Typeface.BOLD)
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
@@ -224,11 +231,11 @@ class OverlayController(
         actionsRow.addView(btnAi)
         panel.addView(actionsRow)
 
-        // Manual State Controls (Streak + Lock Comp)
+        // Manual State Controls (HUD + Streak + Lock Comp)
         val stateRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 0, 0, dp(6))
+            setPadding(0, 0, 0, dp(5))
         }
         val hudText = TextView(context).apply {
             text = "2-1 | 100血 | 10金 | 4级"
@@ -248,6 +255,24 @@ class OverlayController(
         stateRow.addView(spacerH(4))
         stateRow.addView(lockChip)
         panel.addView(stateRow)
+
+        // v1.1 Tactical Toggles Row (Contested + Sound + Clear On-Screen Badges)
+        val togglesRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, dp(6))
+        }
+        val contestedChip = makeChip("标记有同行", 0xFF1E293B.toInt(), 0xFFFCA5A5.toInt()) { callbacks.onToggleContested() }
+        btnContested = contestedChip
+        val soundChip = makeChip("提示音:开", 0xFF1E293B.toInt(), 0xFF93C5FD.toInt()) { callbacks.onToggleSound() }
+        btnSound = soundChip
+        val clearChip = makeChip("清屏贴标", 0xFF1E293B.toInt(), 0xFFCBD5E1.toInt()) { callbacks.onClearBadges() }
+        togglesRow.addView(contestedChip)
+        togglesRow.addView(spacerH(5))
+        togglesRow.addView(soundChip)
+        togglesRow.addView(spacerH(5))
+        togglesRow.addView(clearChip)
+        panel.addView(togglesRow)
 
         // Quick Component Entry Row
         val compScroll = HorizontalScrollView(context).apply {
@@ -278,7 +303,7 @@ class OverlayController(
             setTypeface(typeface, Typeface.BOLD)
         }
         val actionDetail = TextView(context).apply {
-            text = "点击「一键分析」或点上方散件，立即生成出装与棋路建议"
+            text = "点击「一键分析」识别血量/金币/商店与装备栏，立即生成棋路建议"
             setTextColor(0xFFE2E8F0.toInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
         }
@@ -290,7 +315,7 @@ class OverlayController(
 
         // Scrollable Advice Details
         val scroll = ScrollView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(220))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(230))
             setPadding(0, dp(6), 0, dp(4))
         }
         val detailsCol = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
@@ -302,17 +327,19 @@ class OverlayController(
         craftQuickContainer = craftRow
         detailsCol.addView(craftRow)
 
-        tvItemsBlock = makeSectionText("装备建议：点击上方散件按钮，立即推荐不卡手成装")
+        tvItemsBlock = makeSectionText("装备建议：点「一键分析」自动估测左侧散件，或点上方散件微调")
         tvCompsBlock = makeSectionText("阵容方向：点击「一键分析」识别商店并推荐转型方向")
-        tvAugmentsBlock = makeSectionText("海克斯评分：在 2-1/3-2/4-2 弹窗时点「海克斯」秒查均名")
+        tvTransitionBlock = makeSectionText("过渡与站位：锁阵或分析后自动显示打工阵容与站位要点")
+        tvAugmentsBlock = makeSectionText("海克斯评分：在 2-1/3-2/4-2 弹窗时点「海克斯」，将在卡牌正上方直接贴标")
         detailsCol.addView(tvItemsBlock)
         detailsCol.addView(tvCompsBlock)
+        detailsCol.addView(tvTransitionBlock)
         detailsCol.addView(tvAugmentsBlock)
         scroll.addView(detailsCol)
         panel.addView(scroll)
 
         val footer = TextView(context).apply {
-            text = "就绪 · 纯视觉只读模式"
+            text = "就绪 · v1.1 零延迟触发模式"
             setTextColor(0xFF64748B.toInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
         }
@@ -343,6 +370,18 @@ class OverlayController(
         tvHudSummary?.text = "${snapshot.stage} | ${snapshot.hp}血 | ${snapshot.gold}金 | ${snapshot.level}级"
         btnStreak?.text = snapshot.streak.labelZh
         btnLockComp?.text = lockedComp?.nameZh?.substringBefore(" ") ?: "未锁阵"
+
+        val focusComp = lockedComp ?: comps.firstOrNull()?.comp
+        val isFocusContested = focusComp != null && snapshot.contestedCompIds.contains(focusComp.id)
+        btnContested?.text = if (isFocusContested) "有同行:已标" else "标记有同行"
+        btnContested?.background = roundedDrawable(
+            if (isFocusContested) 0xFF991B1B.toInt() else 0xFF1E293B.toInt(),
+            0xFF334155.toInt(),
+            dp(6).toFloat(),
+            dp(1)
+        )
+
+        btnSound?.text = if (snapshot.soundEnabled) "提示音:开" else "提示音:关"
 
         val rolldownOn = snapshot.mode == AssistantMode.ROLLDOWN
         isRolldownActive = rolldownOn
@@ -376,7 +415,7 @@ class OverlayController(
         }
 
         val compSummary = if (snapshot.ownedComponents.isEmpty()) {
-            "散件：未录入（点上方 +大剑/+攻速 等录入）"
+            "散件：未录入（点「一键分析」自动估测，或点上方 +散件 微调）"
         } else {
             val recLines = if (items.isEmpty()) {
                 "散件不足2件，暂不合成"
@@ -391,15 +430,24 @@ class OverlayController(
             "阵容方向：暂无匹配"
         } else {
             "推荐阵容：\n" + comps.joinToString("\n") { c ->
-                "• ${c.comp.nameZh.substringBefore(" ")} [${c.comp.tier}|契合${c.fitPercent}%] 缺:${c.missingUnits.take(3).joinToString("/")}"
+                val contestedTag = if (c.isContested) " [有同行]" else ""
+                "• ${c.comp.nameZh.substringBefore(" ")} [${c.comp.tier}|契合${c.fitPercent}%]$contestedTag 缺:${c.missingUnits.take(3).joinToString("/")}"
             }
+        }
+
+        tvTransitionBlock?.text = if (focusComp != null) {
+            val early = focusComp.earlyBoard.ifBlank { "优先凑2前排+2输出羁绊保血" }
+            val pos = focusComp.positioningTip.ifBlank { "主坦单顶前排，主C沉底对角防刺客/控制" }
+            "过渡与站位（${focusComp.nameZh.substringBefore(" ")}）：\n• 过渡：$early\n• 站位：$pos"
+        } else {
+            "过渡与站位：锁阵或分析后自动显示打工阵容与站位要点"
         }
 
         if (augments != null) {
             tvAugmentsBlock?.text = if (augments.isEmpty()) {
                 "海克斯识别：未检测到弹窗文字，请确认海克斯框校准位置"
             } else {
-                "海克斯评分（${snapshot.stage}）：\n" + augments.joinToString("\n") { a ->
+                "海克斯评分（${snapshot.stage}，已在卡牌上方贴标）：\n" + augments.joinToString("\n") { a ->
                     "• 槽位${a.slotIndex + 1} ${a.augment.nameZh} [${a.verdict}|均名${String.format("%.2f", a.stageAvp)}]"
                 }
             }
@@ -416,18 +464,42 @@ class OverlayController(
     }
 
     fun updateShopHighlights(shopRect: NormalizedRect, matchedSlotIndices: Map<Int, String>) {
-        shopHighlightView?.updateHighlights(shopRect, matchedSlotIndices)
+        directOverlayView?.updateShopHighlights(shopRect, matchedSlotIndices)
+    }
+
+    fun updateAugmentBadges(
+        augRect: NormalizedRect,
+        results: List<RuleDecisionEngine.AugmentRecommendation>
+    ) {
+        val badges = results.associate { rec ->
+            val bgColor = when (rec.verdict) {
+                "必拿" -> 0xEE15803D.toInt()
+                "推荐" -> 0xEE0F766E.toInt()
+                "可用" -> 0xEEB45309.toInt()
+                else -> 0xEE64748B.toInt()
+            }
+            rec.slotIndex to DirectOverlayCanvasView.AugmentBadge(
+                title = "${rec.verdict} · 均名 ${String.format("%.2f", rec.stageAvp)}",
+                subtitle = rec.augment.nameZh,
+                bgColor = bgColor
+            )
+        }
+        directOverlayView?.updateAugmentBadges(augRect, badges)
     }
 
     fun clearShopHighlights() {
-        shopHighlightView?.clear()
+        directOverlayView?.clearShop()
+    }
+
+    fun clearAllBadges() {
+        directOverlayView?.clearAll()
     }
 
     fun hide() {
         rootView?.let { runCatching { windowManager.removeView(it) } }
-        shopHighlightView?.let { runCatching { windowManager.removeView(it) } }
+        directOverlayView?.let { runCatching { windowManager.removeView(it) } }
         rootView = null
-        shopHighlightView = null
+        directOverlayView = null
     }
 
     private fun makeActionBtn(label: String, bgColor: Int, onClick: () -> Unit): TextView {
@@ -480,12 +552,22 @@ class OverlayController(
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), context.resources.displayMetrics).toInt()
 
     /**
-     * Transparent, non-touchable full-screen view that paints bright green target boxes
-     * directly above matching champion slots in the 5-card TFT shop during rolldowns.
+     * Transparent, non-touchable full-screen view that paints:
+     * 1. Bright green target boxes directly above matching 5-card TFT shop slots during rolldowns.
+     * 2. Direct On-Card Augment Badges (必拿 / 推荐 / 刷新 + AVP) right above the 3 augment cards.
      */
-    private class ShopHighlightOverlayView(context: Context) : View(context) {
+    private class DirectOverlayCanvasView(context: Context) : View(context) {
+        data class AugmentBadge(
+            val title: String,
+            val subtitle: String,
+            val bgColor: Int
+        )
+
         private var shopRect: NormalizedRect? = null
-        private var highlights: Map<Int, String> = emptyMap()
+        private var shopHighlights: Map<Int, String> = emptyMap()
+
+        private var augmentRect: NormalizedRect? = null
+        private var augmentBadges: Map<Int, AugmentBadge> = emptyMap()
 
         private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = 0xFF22C55E.toInt()
@@ -496,40 +578,91 @@ class OverlayController(
             color = 0xDD15803D.toInt()
             style = Paint.Style.FILL
         }
+        private val augBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+        }
+        private val augStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0xFFE2B75B.toInt()
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+        }
         private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 28f
             typeface = Typeface.DEFAULT_BOLD
         }
+        private val subTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0xFFF8FAFC.toInt()
+            textSize = 22f
+            typeface = Typeface.DEFAULT
+        }
 
-        fun updateHighlights(rect: NormalizedRect, matched: Map<Int, String>) {
+        fun updateShopHighlights(rect: NormalizedRect, matched: Map<Int, String>) {
             shopRect = rect
-            highlights = matched
+            shopHighlights = matched
             invalidate()
         }
 
-        fun clear() {
-            highlights = emptyMap()
+        fun updateAugmentBadges(rect: NormalizedRect, badges: Map<Int, AugmentBadge>) {
+            augmentRect = rect
+            augmentBadges = badges
+            invalidate()
+        }
+
+        fun clearShop() {
+            shopHighlights = emptyMap()
+            invalidate()
+        }
+
+        fun clearAll() {
+            shopHighlights = emptyMap()
+            augmentBadges = emptyMap()
             invalidate()
         }
 
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
-            val rect = shopRect ?: return
-            if (highlights.isEmpty()) return
 
-            val left = rect.left * width
-            val top = rect.top * height
-            val slotW = ((rect.right - rect.left) * width) / 5f
-            val bottom = rect.bottom * height
+            // 1. Draw Shop Rolldown Green Target Boxes
+            shopRect?.let { rect ->
+                if (shopHighlights.isNotEmpty()) {
+                    val left = rect.left * width
+                    val top = rect.top * height
+                    val slotW = ((rect.right - rect.left) * width) / 5f
+                    val bottom = rect.bottom * height
 
-            for ((slotIdx, unitName) in highlights) {
-                if (slotIdx !in 0..4) continue
-                val sl = left + slotIdx * slotW + 4f
-                val sr = sl + slotW - 8f
-                canvas.drawRoundRect(sl, top, sr, bottom, 14f, 14f, strokePaint)
-                canvas.drawRoundRect(sl, (top - 38f).coerceAtLeast(4f), sr, top, 8f, 8f, badgeBgPaint)
-                canvas.drawText("★ $unitName", sl + 10f, (top - 10f).coerceAtLeast(30f), textPaint)
+                    for ((slotIdx, unitName) in shopHighlights) {
+                        if (slotIdx !in 0..4) continue
+                        val sl = left + slotIdx * slotW + 4f
+                        val sr = sl + slotW - 8f
+                        canvas.drawRoundRect(sl, top, sr, bottom, 14f, 14f, strokePaint)
+                        canvas.drawRoundRect(sl, (top - 38f).coerceAtLeast(4f), sr, top, 8f, 8f, badgeBgPaint)
+                        canvas.drawText("★ $unitName", sl + 10f, (top - 10f).coerceAtLeast(30f), textPaint)
+                    }
+                }
+            }
+
+            // 2. Draw Direct On-Card Augment Badges right above the 3 augment cards
+            augmentRect?.let { rect ->
+                if (augmentBadges.isNotEmpty()) {
+                    val left = rect.left * width
+                    val top = rect.top * height
+                    val slotW = ((rect.right - rect.left) * width) / 3f
+
+                    for ((slotIdx, badge) in augmentBadges) {
+                        if (slotIdx !in 0..2) continue
+                        val sl = left + slotIdx * slotW + 14f
+                        val sr = left + (slotIdx + 1) * slotW - 14f
+                        val badgeBottom = (top - 8f).coerceAtLeast(82f)
+                        val badgeTop = (badgeBottom - 74f).coerceAtLeast(8f)
+
+                        augBgPaint.color = badge.bgColor
+                        canvas.drawRoundRect(sl, badgeTop, sr, badgeBottom, 12f, 12f, augBgPaint)
+                        canvas.drawRoundRect(sl, badgeTop, sr, badgeBottom, 12f, 12f, augStrokePaint)
+                        canvas.drawText(badge.title, sl + 14f, badgeTop + 32f, textPaint)
+                        canvas.drawText(badge.subtitle, sl + 14f, badgeTop + 60f, subTextPaint)
+                    }
+                }
             }
         }
     }

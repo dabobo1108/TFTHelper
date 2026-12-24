@@ -10,7 +10,7 @@ import com.tfthelper.data.models.TftMetaDatabase
  * Deterministic, zero-latency on-device decision engine for:
  * 1. Stage-aware Augment ranking (2-1 / 3-2 / 4-2 AVP + comp synergy)
  * 2. Craftable Item recommendation (prioritizes BiS for locked comp + early slams, skips duplicates)
- * 3. Comp pivot matching (owned units + item fit)
+ * 3. Comp pivot matching (owned units + item fit + contested comp deprioritization)
  * 4. Next-step tempo prediction (存钱吃息 / 拉人口 / 小搜稳血 / 大搜锁血 / 慢D三星)
  */
 class RuleDecisionEngine(private val meta: TftMetaDatabase) {
@@ -31,6 +31,7 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
     data class CompRecommendation(
         val comp: CompInfo,
         val fitPercent: Int,
+        val isContested: Boolean,
         val missingUnits: List<String>,
         val matchedItems: List<String>
     )
@@ -48,7 +49,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
         val lockedComp = meta.comps.find { it.id == state.lockedCompId }
         return detectedSlots.map { (slotIdx, aug) ->
             var adjustedAvp = aug.avpForStage(state.stage)
-            // Synergy bonus: econ augments shine when aiming for Fast 8 / Fast 9 in stage 2
             if (lockedComp != null) {
                 if (lockedComp.playstyle in listOf("FAST_8", "FAST_9") && aug.category == "ECON" && state.stage.startsWith("2-")) {
                     adjustedAvp -= 0.15
@@ -89,7 +89,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
             var score = item.earlySlam
             val reasons = mutableListOf<String>()
 
-            // Penalize duplicate utility/unique-effect items already crafted
             val alreadyEquippedCount = state.equippedItems.count { it == item.id }
             if (alreadyEquippedCount > 0) {
                 val isUniqueUtility = item.tags.contains("UTILITY") || item.id in setOf(
@@ -109,7 +108,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
                     reasons.add("锁定阵容前排/副C装")
                 }
             } else {
-                // Count how many S/A comps want this item
                 val compDemand = meta.comps.count { it.priorityItems.contains(item.id) }
                 score += compDemand * 3
                 if (isEarlyGame && item.earlySlam >= 88) {
@@ -150,9 +148,13 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
 
             val tierBonus = if (comp.tier == "S") 12.0 else 4.0
             val lockedBonus = if (comp.id == state.lockedCompId) 25.0 else 0.0
+            val isContested = state.contestedCompIds.contains(comp.id)
+            val contestedPenalty = if (isContested) -32.0 else 0.0
 
-            val rawScore = (unitRatio * 40.0) + (itemRatio.coerceAtMost(1.0) * 45.0) + tierBonus + lockedBonus
-            val fitPercent = rawScore.toInt().coerceIn(25, 99)
+            val rawScore = (unitRatio * 40.0) +
+                (itemRatio.coerceAtMost(1.0) * 45.0) +
+                tierBonus + lockedBonus + contestedPenalty
+            val fitPercent = rawScore.toInt().coerceIn(15, 99)
 
             val missingUnits = comp.coreUnits
                 .filter { u -> state.observedUnits.none { it.equals(u.nameZh, ignoreCase = true) } }
@@ -162,7 +164,7 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
                 meta.completedItems.find { it.id == id }?.nameZh
             }
 
-            CompRecommendation(comp, fitPercent, missingUnits, matchedItemNames)
+            CompRecommendation(comp, fitPercent, isContested, missingUnits, matchedItemNames)
         }.sortedByDescending { it.fitPercent }.take(topN)
     }
 
@@ -173,7 +175,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
         val lockedComp = meta.comps.find { it.id == state.lockedCompId }
         val playstyle = lockedComp?.playstyle ?: "FAST_8"
 
-        // Critical HP emergency override
         if (state.hp <= 28 && state.gold >= 16) {
             return TempoAdvice(
                 actionBadge = "立刻梭哈锁血",
@@ -182,7 +183,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
             )
         }
 
-        // Reroll playstyle logic
         if (playstyle.startsWith("REROLL_")) {
             val targetLvl = playstyle.removePrefix("REROLL_").toIntOrNull() ?: 6
             return when {
@@ -209,7 +209,6 @@ class RuleDecisionEngine(private val meta: TftMetaDatabase) {
             }
         }
 
-        // Fast 8 / Fast 9 tempo logic
         return when {
             major == 2 && minor <= 3 && state.streak == StreakState.WIN_STREAK && state.level < 5 -> TempoAdvice(
                 actionBadge = "拉人口保连胜",

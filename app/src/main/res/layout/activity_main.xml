@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="云顶棋路助手 · 安卓平板版"
+            android:text="云顶棋路助手 · 安卓平板版 v1.1"
             android:textColor="@color/accent_gold"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -25,11 +25,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="纯视觉只读模式 · 支持离线秒查海克斯、盯牌高亮与 AI 深度棋路"
+            android:text="纯视觉只读模式 · 支持海克斯卡牌直出贴标、dHash瞬时盯牌与多区识别"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
-        <!-- Launch & Permissions Card -->
+        <!-- Launch, Preset & Permissions Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,7 +41,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1. 一键启动（首次仅需授权悬浮窗与录屏）"
+                android:text="1. 一键启动与游戏版本预设"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -57,7 +57,36 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPresetTft"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="国际服 TFT 手游"
+                    android:textColor="@color/accent_teal" />
+
+                <Space
+                    android:layout_width="10dp"
+                    android:layout_height="1dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPresetJcc"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="国服金铲铲之战"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
@@ -80,7 +109,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="校准识别框"
+                    android:text="校准6大识别框"
                     android:textColor="@color/accent_gold" />
             </LinearLayout>
 

@@ -1,32 +1,23 @@
-# 云顶棋路助手（安卓平板专版）
+# 云顶棋路助手 · 安卓平板版（TFTHelper v1.1 + Riot API 自动数据管线）
 
-一款运行在**安卓平板本机**的纯视觉只读云顶之弈（TFT）实时辅助工具，无需投屏，支持 Android 10–15。
+专为 **Android 平板**（Android 10–15，横屏大屏）设计的纯视觉只读 *Teamfight Tactics Mobile*（国际服 TFT 手游）实时对局助手。全程在平板本机运行，**无需电脑投屏**、不读取游戏内存、不自动点击。
 
-## 核心功能
-- **离线秒查海克斯（< 250ms）**：内置 Google ML Kit 中文/英文混合 OCR + 编辑距离容错匹配，按 `2-1 / 3-2 / 4-2` 分阶段给出海克斯平均排名（AVP）与拿取建议。
-- **大搜期商店盯牌高亮**：锁定目标阵容后开启「盯牌」，自动在底部 5 张商店卡牌上方用绿色高亮框标出核心棋子，防手快刷过。
-- **散件合成与防重复推荐**：内置全量 36 件成装合成表，记录已穿戴成装，避免重复推荐日炎/轻语/离子等唯一效果装。
-- **下一步棋路预测**：结合回合阶段、血量、金币、连胜/连败与目标阵容节奏（速 8 / 速 9 / 5-6-7 级赌狗），给出醒目的行动指令。
-- **可选云端 AI 深度棋路**：支持任意兼容 OpenAI 接口的多模态大模型（Gemini / Qwen-VL / GPT-4o-mini），不填 API Key 也能 100% 使用全部本地功能。
-- **免重装版本热更新**：支持填入 GitHub Raw JSON 地址一键热更新最新赛季棋子、装备与阵容，并内置完整性门禁防止脏数据覆盖。
+## 核心亮点
+- **海克斯卡牌正上方直出贴标**：点「海克斯」后，直接在三张海克斯卡牌正上方悬浮绘制 `必拿 / 推荐 / 建议刷新 + 阶段均名` 彩色标签。
+- **dHash 画面变化触发盯牌 + 命中提示音**：220ms 监测商店像素指纹，未刷新跳过 OCR 省电，按 D 瞬间出绿框并播放提示音。
+- **6 大独立识别框**：顶部阶段栏、底部金币与人口区、右侧血量栏、海克斯区、商店 5 卡槽、左侧装备栏，支持可视化拖动校准。
+- **「标记有同行」一键降权变阵** + **左侧散件栏 HSV 自动估测** + **前期过渡打工与站位要点**。
+- **CommunityDragon + Riot 官方 TFT API 每日自动同步**：GitHub Actions 每天定时拉取最新版本号、双语词库及高分段（王者/宗师）真实对局统计，自动更新阵容梯度、均名、前四率与热门成装，平板端免重装 App 一键热更新。
 
-## 三步极简上手（零代码）
-1. **安装 APK**：将 `TFTHelper-v1.0-tablet.apk` 传到你的安卓平板并安装。
-2. **一次性授权**：打开 App，点击「授权悬浮窗」并建议开启「防后台清理设置」；然后点击「启动悬浮助手」并允许屏幕录制权限。
-3. **对局中使用**：切回云顶之弈手游，点击右侧「❖ 云顶助手」悬浮球展开面板：
-   - 海克斯弹窗时点「海克斯」秒查评分；
-   - 备战期点「一键分析」识别阶段/金币/商店，或点上方散件芯片录入散件；
-   - 大搜回合点击「盯牌:关」切换为开启，商店刷出核心卡自动亮绿框。
-   - 若你的平板比例导致识别位置偏移，可随时回主界面点「校准识别框」，导入一张游戏截图拖框保存即可。
-
-## 在 GitHub 上免费跑 Android 14 平板模拟器实测
-本项目已内置 `.github/workflows/android-emulator-test.yml`：
-1. 将本项目代码上传到你的 GitHub 仓库（公开仓库免费不限额度）。
-2. 打开仓库的 **Actions -> Android 14 Tablet Emulator CI Test -> Run workflow**。
-3. 流水线会自动启动 `1920×1200` Android 14 平板模拟器，安装 APK、授权悬浮窗、启动主界面截屏，并运行包含**真实端侧 ML Kit OCR** 的仪器测试；完成后可在 Artifacts 中直接下载 `emulator_main_screen.png` 运行截图与测试报告。
-
-## 开启自动随版本更新（可选）
-1. 同一仓库内的 `.github/workflows/sync-meta.yml` 会每天自动执行 `scripts/sync_tft_meta.py` 并更新 `meta/tft_meta_latest.json`。
-2. 在 App 主界面「版本数据与云端热更新」输入框中填入：
-   `https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/meta/tft_meta_latest.json`
-3. 点击「保存并检查热更新」，此后换赛季或热补丁均无需重新安装 App。
+## 如何免费申请 Riot API Key 并配置到 GitHub（约 3 分钟）
+1. 打开 [Riot Developer Portal](https://developer.riotgames.com/) 并使用你的拳头账号登录。
+2. 登录后首页自带一个 24 小时有效的 Development Key（可先试跑）；如需**永久不过期**的免费 Key，点击 **Register Product → Personal API Key**，填写个人研究/数据统计用途并提交（免费，限流 100 次 / 2 分钟，脚本已内置自动限流退避）。
+3. 复制申请到的 `RGAPI-xxxxxxxx-...` 密钥。
+4. 打开你的 GitHub 仓库 → **Settings → Secrets and variables → Actions → New repository secret**：
+   - Name 填：`RIOT_API_KEY`
+   - Secret 填：粘贴你的 `RGAPI-...` 密钥，保存。
+   - （可选）在旁边的 **Variables** 标签新建 `RIOT_PLATFORM` 填入服务器代号（默认 `na1`，可选 `kr`、`euw1`、`sg2`、`tw2`、`jp1`）。
+5. 进入仓库 **Actions → Sync TFT Meta JSON (CommunityDragon + Riot API) → Run workflow** 即可立即触发一次同步；此后每天北京时间中午 12:00 自动执行。
+6. 在平板 App 首页第 2 栏「热更新地址」填入你的仓库 Raw 地址：
+   `https://raw.githubusercontent.com/<你的用户名>/TFTHelper/main/meta/tft_meta_latest.json`
+   点击 **「保存并检查热更新」** 即可秒更最新数据。

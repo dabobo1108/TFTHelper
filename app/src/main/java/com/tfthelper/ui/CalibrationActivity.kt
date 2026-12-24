@@ -20,18 +20,19 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.tfthelper.capture.RoiConfigManager
+import com.tfthelper.data.models.GamePreset
 import com.tfthelper.data.models.NormalizedRect
 
 /**
- * Interactive full-screen landscape ROI calibration tool.
- * Users can load a tablet game screenshot from gallery, drag any of the 4 colored
- * boxes (Top Bar / Augments / Shop / Items) to match their exact tablet layout,
- * and save normalized 0..1 coordinates with zero code changes.
+ * Interactive full-screen landscape ROI calibration tool (v1.1: 6 regions + TFT/JCC preset toggle).
+ * Users can load a tablet game screenshot from gallery, switch between TFT Global and Golden Spatula
+ * presets, drag any of the 6 colored boxes, and save normalized 0..1 coordinates.
  */
 class CalibrationActivity : AppCompatActivity() {
 
     private lateinit var roiManager: RoiConfigManager
     private lateinit var canvasView: RoiCalibrationView
+    private lateinit var hintText: TextView
 
     private val pickImageLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
@@ -73,25 +74,37 @@ class CalibrationActivity : AppCompatActivity() {
             setPadding(24, 14, 24, 14)
             setBackgroundColor(0xCC0F141E.toInt())
         }
-        val hint = TextView(this).apply {
-            text = "拖动色框中心移动位置，拖动右下角白点缩放大小"
+        hintText = TextView(this).apply {
+            text = buildHintLabel()
             setTextColor(Color.WHITE)
             textSize = 13f
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val btnSwitchPreset = makeBtn("切换版本预设", 0xFF7C2D12.toInt()) {
+            val next = if (roiManager.getGamePreset() == GamePreset.TFT_GLOBAL) {
+                GamePreset.JCC_CN
+            } else {
+                GamePreset.TFT_GLOBAL
+            }
+            roiManager.setGamePreset(next, resetCustomRects = true)
+            canvasView.reloadFromPrefs()
+            hintText.text = buildHintLabel()
+            Toast.makeText(this, "已切换为：${next.labelZh}", Toast.LENGTH_SHORT).show()
         }
         val btnPick = makeBtn("导入游戏截图", 0xFF1E3A8A.toInt()) { pickImageLauncher.launch("image/*") }
         val btnReset = makeBtn("恢复默认", 0xFF475569.toInt()) {
             roiManager.resetAll()
             canvasView.reloadFromPrefs()
-            Toast.makeText(this, "已恢复平板默认识别框", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "已恢复当前版本默认6框坐标", Toast.LENGTH_SHORT).show()
         }
         val btnSave = makeBtn("保存并返回", 0xFF0F766E.toInt()) {
             canvasView.saveAll()
-            Toast.makeText(this, "识别框坐标已保存", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "6大识别框坐标已保存", Toast.LENGTH_SHORT).show()
             finish()
         }
 
-        toolbar.addView(hint)
+        toolbar.addView(hintText)
+        toolbar.addView(btnSwitchPreset)
         toolbar.addView(btnPick)
         toolbar.addView(btnReset)
         toolbar.addView(btnSave)
@@ -108,19 +121,23 @@ class CalibrationActivity : AppCompatActivity() {
         setContentView(root)
     }
 
+    private fun buildHintLabel(): String {
+        return "当前预设：${roiManager.getGamePreset().labelZh} | 拖动色框移动，拖动右下白点缩放（共6区）"
+    }
+
     private fun makeBtn(label: String, bg: Int, onClick: () -> Unit): TextView {
         return TextView(this).apply {
             text = label
             setTextColor(Color.WHITE)
-            textSize = 13f
+            textSize = 12.5f
             setTypeface(typeface, Typeface.BOLD)
-            setPadding(24, 14, 24, 14)
+            setPadding(20, 12, 20, 12)
             setBackgroundColor(bg)
             val lp = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            lp.marginStart = 14
+            lp.marginStart = 12
             layoutParams = lp
             setOnClickListener { onClick() }
         }
@@ -151,7 +168,7 @@ class CalibrationActivity : AppCompatActivity() {
         }
         private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
-            textSize = 30f
+            textSize = 26f
             typeface = Typeface.DEFAULT_BOLD
         }
 
@@ -196,8 +213,8 @@ class CalibrationActivity : AppCompatActivity() {
                 fillPaint.color = (region.colorHex and 0x00FFFFFF) or 0x33000000
                 canvas.drawRect(rf, fillPaint)
                 canvas.drawRect(rf, strokePaint)
-                canvas.drawText(region.labelZh, rf.left + 12f, rf.top + 38f, textPaint)
-                canvas.drawCircle(rf.right, rf.bottom, 18f, handlePaint)
+                canvas.drawText(region.labelZh, rf.left + 10f, rf.top + 32f, textPaint)
+                canvas.drawCircle(rf.right, rf.bottom, 16f, handlePaint)
             }
         }
 

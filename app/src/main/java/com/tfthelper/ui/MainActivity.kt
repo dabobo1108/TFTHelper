@@ -15,8 +15,11 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.tfthelper.R
+import com.tfthelper.capture.RoiConfigManager
 import com.tfthelper.capture.ScreenCaptureService
 import com.tfthelper.data.MetaRepository
+import com.tfthelper.data.models.GamePreset
 import com.tfthelper.databinding.ActivityMainBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +31,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var metaRepo: MetaRepository
+    private lateinit var roiManager: RoiConfigManager
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val projectionLauncher = registerForActivityResult(
@@ -58,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         metaRepo = MetaRepository(this)
+        roiManager = RoiConfigManager(this)
         loadSavedSettings()
         bindListeners()
         updateStatusUi()
@@ -85,6 +90,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindListeners() {
+        binding.btnPresetTft.setOnClickListener {
+            roiManager.setGamePreset(GamePreset.TFT_GLOBAL, resetCustomRects = true)
+            Toast.makeText(this, "已切换为：国际服 TFT 手游识别框预设", Toast.LENGTH_SHORT).show()
+            updateStatusUi()
+        }
+
+        binding.btnPresetJcc.setOnClickListener {
+            roiManager.setGamePreset(GamePreset.JCC_CN, resetCustomRects = true)
+            Toast.makeText(this, "已切换为：国服金铲铲之战识别框预设", Toast.LENGTH_SHORT).show()
+            updateStatusUi()
+        }
+
         binding.btnStartAssistant.setOnClickListener {
             if (ScreenCaptureService.isRunning) {
                 stopService(Intent(this, ScreenCaptureService::class.java))
@@ -154,12 +171,21 @@ class MainActivity : AppCompatActivity() {
         val overlayOk = Settings.canDrawOverlays(this)
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
         val batteryOk = pm.isIgnoringBatteryOptimizations(packageName)
+        val activePreset = roiManager.getGamePreset()
 
         binding.tvPermissionStatus.text = buildString {
+            append("当前预设：${activePreset.labelZh}\n")
             append("悬浮窗权限：${if (overlayOk) "已就绪 ✓" else "未授权（点下方授权）"}\n")
             append("后台保活白名单：${if (batteryOk) "已开启 ✓" else "建议开启（防系统清理）"}\n")
             append("助手状态：${if (ScreenCaptureService.isRunning) "运行中 ●" else "未启动"}")
         }
+
+        val activeColor = ContextCompat.getColor(this, R.color.accent_teal)
+        val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
+        binding.btnPresetTft.setTextColor(if (activePreset == GamePreset.TFT_GLOBAL) activeColor else inactiveColor)
+        binding.btnPresetJcc.setTextColor(if (activePreset == GamePreset.JCC_CN) activeColor else inactiveColor)
+        binding.btnPresetTft.text = if (activePreset == GamePreset.TFT_GLOBAL) "✓ 国际服 TFT 手游" else "国际服 TFT 手游"
+        binding.btnPresetJcc.text = if (activePreset == GamePreset.JCC_CN) "✓ 国服金铲铲之战" else "国服金铲铲之战"
 
         binding.btnStartAssistant.text = if (ScreenCaptureService.isRunning) "停止悬浮助手" else "启动悬浮助手"
 

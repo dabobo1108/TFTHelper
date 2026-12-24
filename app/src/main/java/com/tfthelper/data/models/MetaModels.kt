@@ -3,7 +3,7 @@ package com.tfthelper.data.models
 import com.google.gson.annotations.SerializedName
 
 data class TftMetaDatabase(
-    @SerializedName("schema_version") val schemaVersion: String = "1.0",
+    @SerializedName("schema_version") val schemaVersion: String = "1.1",
     @SerializedName("patch") val patch: String = "unknown",
     @SerializedName("set_name") val setName: String = "",
     @SerializedName("updated_at") val updatedAt: String = "",
@@ -56,6 +56,8 @@ data class CompInfo(
     @SerializedName("tier") val tier: String = "A",
     @SerializedName("avg_place") val avgPlace: Double = 4.30,
     @SerializedName("playstyle") val playstyle: String = "FAST_8",
+    @SerializedName("early_board") val earlyBoard: String = "",
+    @SerializedName("positioning_tip") val positioningTip: String = "",
     @SerializedName("core_units") val coreUnits: List<UnitInfo> = emptyList(),
     @SerializedName("priority_items") val priorityItems: List<String> = emptyList(),
     @SerializedName("tempo_rules") val tempoRules: Map<String, String> = emptyMap()
@@ -80,6 +82,11 @@ enum class AssistantMode(val labelZh: String) {
     AUGMENT("海克斯"),
     ROLLDOWN("盯牌"),
     DEEP_ADVICE("AI棋路")
+}
+
+enum class GamePreset(val labelZh: String) {
+    TFT_GLOBAL("国际服 TFT 手游"),
+    JCC_CN("国服金铲铲之战")
 }
 
 data class NormalizedRect(

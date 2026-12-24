@@ -3,29 +3,88 @@ package com.tfthelper.capture
 import android.content.Context
 import android.graphics.Bitmap
 import com.google.gson.Gson
+import com.tfthelper.data.models.GamePreset
 import com.tfthelper.data.models.NormalizedRect
 
 /**
- * Manages normalized (0.0..1.0) ROI coordinates so tablet resolution changes
- * or slight aspect-ratio differences never break cropping.
+ * Manages normalized (0.0..1.0) ROI coordinates with built-in presets for both
+ * TFT Mobile Global (国际服) and Golden Spatula / 金铲铲之战 (国服), plus
+ * dedicated Gold/Level and Right-HP anchors matching real mobile layouts.
  */
 class RoiConfigManager(context: Context) {
 
-    enum class Region(val labelZh: String, val colorHex: Int, val defaultRect: NormalizedRect) {
-        TOP_BAR("顶部状态栏(阶段/金币/血量)", 0xFF2DD4BF.toInt(), NormalizedRect(0.28f, 0.00f, 0.74f, 0.09f)),
-        AUGMENTS("海克斯三选一区域", 0xFFE2B75B.toInt(), NormalizedRect(0.14f, 0.24f, 0.86f, 0.72f)),
-        SHOP("底部5张商店卡牌", 0xFF22C55E.toInt(), NormalizedRect(0.18f, 0.80f, 0.84f, 0.99f)),
-        ITEMS("左侧装备栏", 0xFFF59E0B.toInt(), NormalizedRect(0.00f, 0.16f, 0.12f, 0.74f))
+    enum class Region(
+        val labelZh: String,
+        val colorHex: Int,
+        val tftGlobalDefault: NormalizedRect,
+        val jccCnDefault: NormalizedRect
+    ) {
+        TOP_BAR(
+            "顶部阶段栏(如3-2)",
+            0xFF2DD4BF.toInt(),
+            NormalizedRect(0.35f, 0.00f, 0.65f, 0.08f),
+            NormalizedRect(0.32f, 0.00f, 0.68f, 0.09f)
+        ),
+        GOLD_LEVEL(
+            "底部金币与人口区",
+            0xFF38BDF8.toInt(),
+            NormalizedRect(0.08f, 0.74f, 0.56f, 0.84f),
+            NormalizedRect(0.06f, 0.73f, 0.58f, 0.83f)
+        ),
+        RIGHT_HP(
+            "右侧玩家血量栏",
+            0xFFFB7185.toInt(),
+            NormalizedRect(0.88f, 0.14f, 1.00f, 0.78f),
+            NormalizedRect(0.87f, 0.14f, 1.00f, 0.78f)
+        ),
+        AUGMENTS(
+            "海克斯三选一区域",
+            0xFFE2B75B.toInt(),
+            NormalizedRect(0.14f, 0.24f, 0.86f, 0.72f),
+            NormalizedRect(0.12f, 0.22f, 0.88f, 0.74f)
+        ),
+        SHOP(
+            "底部5张商店卡牌",
+            0xFF22C55E.toInt(),
+            NormalizedRect(0.18f, 0.81f, 0.84f, 0.99f),
+            NormalizedRect(0.16f, 0.80f, 0.86f, 0.99f)
+        ),
+        ITEMS(
+            "左侧装备栏",
+            0xFFF59E0B.toInt(),
+            NormalizedRect(0.00f, 0.16f, 0.11f, 0.72f),
+            NormalizedRect(0.00f, 0.15f, 0.12f, 0.74f)
+        );
+
+        fun defaultFor(preset: GamePreset): NormalizedRect =
+            if (preset == GamePreset.JCC_CN) jccCnDefault else tftGlobalDefault
     }
 
     private val prefs = context.getSharedPreferences("tft_roi_prefs", Context.MODE_PRIVATE)
     private val gson = Gson()
 
+    fun getGamePreset(): GamePreset {
+        val raw = prefs.getString("game_preset", GamePreset.TFT_GLOBAL.name)
+        return runCatching { GamePreset.valueOf(raw ?: GamePreset.TFT_GLOBAL.name) }
+            .getOrDefault(GamePreset.TFT_GLOBAL)
+    }
+
+    fun setGamePreset(preset: GamePreset, resetCustomRects: Boolean = true) {
+        val editor = prefs.edit().putString("game_preset", preset.name)
+        if (resetCustomRects) {
+            for (r in Region.entries) {
+                editor.remove(r.name)
+            }
+        }
+        editor.apply()
+    }
+
     fun getRect(region: Region): NormalizedRect {
-        val raw = prefs.getString(region.name, null) ?: return region.defaultRect
+        val fallback = region.defaultFor(getGamePreset())
+        val raw = prefs.getString(region.name, null) ?: return fallback
         return runCatching {
-            gson.fromJson(raw, NormalizedRect::class.java)?.clamped() ?: region.defaultRect
-        }.getOrDefault(region.defaultRect)
+            gson.fromJson(raw, NormalizedRect::class.java)?.clamped() ?: fallback
+        }.getOrDefault(fallback)
     }
 
     fun saveRect(region: Region, rect: NormalizedRect) {
@@ -33,7 +92,8 @@ class RoiConfigManager(context: Context) {
     }
 
     fun resetAll() {
-        prefs.edit().clear().apply()
+        val currentPreset = getGamePreset()
+        prefs.edit().clear().putString("game_preset", currentPreset.name).apply()
     }
 
     companion object {
