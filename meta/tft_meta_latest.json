@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "patch": "16.24",
   "set_name": "Set 19 (Live Challenger Meta)",
-  "updated_at": "2026-12-24T09:44:16Z",
+  "updated_at": "2026-12-25T04:44:24Z",
   "components": [
     {
       "id": "BF",
@@ -913,11 +913,244 @@
   ],
   "comps": [
     {
+      "id": "live_swiftstriker19_yorick19",
+      "name_zh": "Swiftstriker19Yorick19 (Swiftstriker19 Yorick19)",
+      "tier": "S",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
+          "aliases": [
+            "Olaf19"
+          ]
+        },
+        {
+          "name_zh": "Kayle19",
+          "name_en": "Kayle19",
+          "cost": 4,
+          "aliases": [
+            "Kayle19"
+          ]
+        },
+        {
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
+          "aliases": [
+            "Galio19"
+          ]
+        },
+        {
+          "name_zh": "Bard19",
+          "name_en": "Bard19",
+          "cost": 3,
+          "aliases": [
+            "Bard19"
+          ]
+        },
+        {
+          "name_zh": "Swain19",
+          "name_en": "Swain19",
+          "cost": 3,
+          "aliases": [
+            "Swain19"
+          ]
+        },
+        {
+          "name_zh": "Locke19",
+          "name_en": "Locke19",
+          "cost": 4,
+          "aliases": [
+            "Locke19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Swiftstriker19」+ Olaf19/Galio19/Bard19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yorick19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 12,
+        "avg_placement": 3.83,
+        "top4_rate_pct": 75.0,
+        "win_rate_pct": 0.0
+      }
+    },
+    {
       "id": "live_bodyguard19_vi19",
       "name_zh": "Bodyguard19Vi19 (Bodyguard19 Vi19)",
       "tier": "S",
       "playstyle": "FAST_8",
       "core_units": [
+        {
+          "name_zh": "Lillia19",
+          "name_en": "Lillia19",
+          "cost": 1,
+          "aliases": [
+            "Lillia19"
+          ]
+        },
+        {
+          "name_zh": "Nasus19",
+          "name_en": "Nasus19",
+          "cost": 2,
+          "aliases": [
+            "Nasus19"
+          ]
+        },
+        {
+          "name_zh": "Jax19",
+          "name_en": "Jax19",
+          "cost": 2,
+          "aliases": [
+            "Jax19"
+          ]
+        },
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
+          "cost": 3,
+          "aliases": [
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "Vi19",
+          "name_en": "Vi19",
+          "cost": 4,
+          "aliases": [
+            "Vi19"
+          ]
+        },
+        {
+          "name_zh": "Kennen19",
+          "name_en": "Kennen19",
+          "cost": 1,
+          "aliases": [
+            "Kennen19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Bodyguard19」+ Lillia19/Nasus19/Jax19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Vi19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 10,
+        "avg_placement": 4.0,
+        "top4_rate_pct": 70.0,
+        "win_rate_pct": 10.0
+      }
+    },
+    {
+      "id": "live_garen19_uniquetrait_yuumi19",
+      "name_zh": "Garen19_UniqueTraitYuumi19 (Garen19_UniqueTrait Yuumi19)",
+      "tier": "S",
+      "playstyle": "FAST_9",
+      "core_units": [
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
+          "cost": 3,
+          "aliases": [
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "Garen19",
+          "name_en": "Garen19",
+          "cost": 4,
+          "aliases": [
+            "Garen19"
+          ]
+        },
+        {
+          "name_zh": "Lucian19",
+          "name_en": "Lucian19",
+          "cost": 2,
+          "aliases": [
+            "Lucian19"
+          ]
+        },
+        {
+          "name_zh": "Yuumi19",
+          "name_en": "Yuumi19",
+          "cost": 4,
+          "aliases": [
+            "Yuumi19"
+          ]
+        },
+        {
+          "name_zh": "19_Ahri",
+          "name_en": "19_Ahri",
+          "cost": 4,
+          "aliases": [
+            "19_Ahri"
+          ]
+        },
+        {
+          "name_zh": "Illaoi19",
+          "name_en": "Illaoi19",
+          "cost": 2,
+          "aliases": [
+            "Illaoi19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Garen19_UniqueTrait」+ KSante19/Lucian19/Illaoi19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yuumi19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 34,
+        "avg_placement": 4.06,
+        "top4_rate_pct": 52.9,
+        "win_rate_pct": 17.6
+      }
+    },
+    {
+      "id": "live_bodyguard19_leona19",
+      "name_zh": "Bodyguard19Leona19 (Bodyguard19 Leona19)",
+      "tier": "A",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Nasus19",
+          "name_en": "Nasus19",
+          "cost": 2,
+          "aliases": [
+            "Nasus19"
+          ]
+        },
         {
           "name_zh": "Jax19",
           "name_en": "Jax19",
@@ -943,19 +1176,11 @@
           ]
         },
         {
-          "name_zh": "Nasus19",
-          "name_en": "Nasus19",
-          "cost": 2,
-          "aliases": [
-            "Nasus19"
-          ]
-        },
-        {
-          "name_zh": "Vi19",
-          "name_en": "Vi19",
+          "name_zh": "Leona19",
+          "name_en": "Leona19",
           "cost": 4,
           "aliases": [
-            "Vi19"
+            "Leona19"
           ]
         },
         {
@@ -973,64 +1198,40 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「Bodyguard19」+ Jax19/Lillia19/Seraphine19_Indie 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Vi19 沉底对角位输出，防刺客与群体控制。",
+      "early_board": "前期围绕「Bodyguard19」+ Nasus19/Jax19/Lillia19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Leona19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
         "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
         "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
       "live_stats": {
-        "sample_boards": 10,
-        "avg_placement": 3.5,
-        "top4_rate_pct": 70.0,
-        "win_rate_pct": 10.0
+        "sample_boards": 14,
+        "avg_placement": 4.21,
+        "top4_rate_pct": 50.0,
+        "win_rate_pct": 14.3
       }
     },
     {
-      "id": "live_oceansong19_zac19",
-      "name_zh": "OceanSong19Zac19 (OceanSong19 Zac19)",
-      "tier": "S",
-      "playstyle": "FAST_8",
+      "id": "live_jazz19_yuumi19",
+      "name_zh": "Jazz19Yuumi19 (Jazz19 Yuumi19)",
+      "tier": "A",
+      "playstyle": "FAST_9",
       "core_units": [
         {
-          "name_zh": "Taric19",
-          "name_en": "Taric19",
-          "cost": 1,
-          "aliases": [
-            "Taric19"
-          ]
-        },
-        {
-          "name_zh": "Zac19",
-          "name_en": "Zac19",
-          "cost": 4,
-          "aliases": [
-            "Zac19"
-          ]
-        },
-        {
-          "name_zh": "Renekton19",
-          "name_en": "Renekton19",
+          "name_zh": "Lucian19",
+          "name_en": "Lucian19",
           "cost": 2,
           "aliases": [
-            "Renekton19"
+            "Lucian19"
           ]
         },
         {
-          "name_zh": "Graves19",
-          "name_en": "Graves19",
-          "cost": 4,
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
           "aliases": [
-            "Graves19"
-          ]
-        },
-        {
-          "name_zh": "Taliyah19",
-          "name_en": "Taliyah19",
-          "cost": 4,
-          "aliases": [
-            "Taliyah19"
+            "Galio19"
           ]
         },
         {
@@ -1040,80 +1241,29 @@
           "aliases": [
             "Yuumi19"
           ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「OceanSong19」+ Taric19/Renekton19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 9,
-        "avg_placement": 3.56,
-        "top4_rate_pct": 55.6,
-        "win_rate_pct": 22.2
-      }
-    },
-    {
-      "id": "live_illbeats19_vayne19",
-      "name_zh": "Illbeats19Vayne19 (Illbeats19 Vayne19)",
-      "tier": "S",
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "Kaisa19",
-          "name_en": "Kaisa19",
-          "cost": 3,
-          "aliases": [
-            "Kaisa19"
-          ]
         },
         {
-          "name_zh": "Illaoi19",
-          "name_en": "Illaoi19",
-          "cost": 2,
-          "aliases": [
-            "Illaoi19"
-          ]
-        },
-        {
-          "name_zh": "Vayne19",
-          "name_en": "Vayne19",
+          "name_zh": "Shyvana19",
+          "name_en": "Shyvana19",
           "cost": 4,
           "aliases": [
-            "Vayne19"
+            "Shyvana19"
           ]
         },
         {
-          "name_zh": "Draven19",
-          "name_en": "Draven19",
-          "cost": 3,
+          "name_zh": "Annie19",
+          "name_en": "Annie19",
+          "cost": 2,
           "aliases": [
-            "Draven19"
+            "Annie19"
           ]
         },
         {
-          "name_zh": "Braum19",
-          "name_en": "Braum19",
-          "cost": 3,
+          "name_zh": "Jinx19",
+          "name_en": "Jinx19",
+          "cost": 4,
           "aliases": [
-            "Braum19"
-          ]
-        },
-        {
-          "name_zh": "Olaf19",
-          "name_en": "Olaf19",
-          "cost": 1,
-          "aliases": [
-            "Olaf19"
+            "Jinx19"
           ]
         }
       ],
@@ -1123,40 +1273,32 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「Illbeats19」+ Kaisa19/Illaoi19/Draven19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Vayne19 沉底对角位输出，防刺客与群体控制。",
+      "early_board": "前期围绕「Jazz19」+ Lucian19/Galio19/Annie19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yuumi19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
         "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
         "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
       "live_stats": {
-        "sample_boards": 9,
-        "avg_placement": 3.78,
-        "top4_rate_pct": 66.7,
+        "sample_boards": 10,
+        "avg_placement": 4.5,
+        "top4_rate_pct": 60.0,
         "win_rate_pct": 0.0
       }
     },
     {
       "id": "live_twistedfate19_uniquetrait_zac19",
       "name_zh": "TwistedFate19_UniqueTraitZac19 (TwistedFate19_UniqueTrait Zac19)",
-      "tier": "S",
+      "tier": "B",
       "playstyle": "FAST_9",
       "core_units": [
         {
-          "name_zh": "Olaf19",
-          "name_en": "Olaf19",
-          "cost": 1,
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
+          "cost": 4,
           "aliases": [
-            "Olaf19"
-          ]
-        },
-        {
-          "name_zh": "Taric19",
-          "name_en": "Taric19",
-          "cost": 1,
-          "aliases": [
-            "Taric19"
+            "Vayne19"
           ]
         },
         {
@@ -1165,14 +1307,6 @@
           "cost": 4,
           "aliases": [
             "Zac19"
-          ]
-        },
-        {
-          "name_zh": "Vayne19",
-          "name_en": "Vayne19",
-          "cost": 4,
-          "aliases": [
-            "Vayne19"
           ]
         },
         {
@@ -1190,48 +1324,13 @@
           "aliases": [
             "Graves19"
           ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「TwistedFate19_UniqueTrait」+ Olaf19/Taric19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 11,
-        "avg_placement": 3.91,
-        "top4_rate_pct": 54.5,
-        "win_rate_pct": 0.0
-      }
-    },
-    {
-      "id": "live_juggernaut19_zac19",
-      "name_zh": "Juggernaut19Zac19 (Juggernaut19 Zac19)",
-      "tier": "S",
-      "playstyle": "FAST_9",
-      "core_units": [
-        {
-          "name_zh": "Zac19",
-          "name_en": "Zac19",
-          "cost": 4,
-          "aliases": [
-            "Zac19"
-          ]
         },
         {
-          "name_zh": "Yorick19",
-          "name_en": "Yorick19",
+          "name_zh": "TwistedFate19",
+          "name_en": "TwistedFate19",
           "cost": 4,
           "aliases": [
-            "Yorick19"
+            "TwistedFate19"
           ]
         },
         {
@@ -1241,30 +1340,6 @@
           "aliases": [
             "Olaf19"
           ]
-        },
-        {
-          "name_zh": "Taric19",
-          "name_en": "Taric19",
-          "cost": 1,
-          "aliases": [
-            "Taric19"
-          ]
-        },
-        {
-          "name_zh": "Graves19",
-          "name_en": "Graves19",
-          "cost": 4,
-          "aliases": [
-            "Graves19"
-          ]
-        },
-        {
-          "name_zh": "Vayne19",
-          "name_en": "Vayne19",
-          "cost": 4,
-          "aliases": [
-            "Vayne19"
-          ]
         }
       ],
       "priority_items": [
@@ -1273,7 +1348,7 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「Juggernaut19」+ Olaf19/Taric19 过渡保血，优先给打工卡穿戴主C成装",
+      "early_board": "前期围绕「TwistedFate19_UniqueTrait」+ Olaf19 过渡保血，优先给打工卡穿戴主C成装",
       "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
@@ -1281,16 +1356,16 @@
         "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
       "live_stats": {
-        "sample_boards": 11,
-        "avg_placement": 4.09,
-        "top4_rate_pct": 63.6,
-        "win_rate_pct": 9.1
+        "sample_boards": 12,
+        "avg_placement": 4.58,
+        "top4_rate_pct": 50.0,
+        "win_rate_pct": 0.0
       }
     },
     {
       "id": "live_trickshot19_zac19",
       "name_zh": "Trickshot19Zac19 (Trickshot19 Zac19)",
-      "tier": "S",
+      "tier": "B",
       "playstyle": "FAST_9",
       "core_units": [
         {
@@ -1299,6 +1374,14 @@
           "cost": 1,
           "aliases": [
             "Olaf19"
+          ]
+        },
+        {
+          "name_zh": "Draven19",
+          "name_en": "Draven19",
+          "cost": 3,
+          "aliases": [
+            "Draven19"
           ]
         },
         {
@@ -1326,19 +1409,11 @@
           ]
         },
         {
-          "name_zh": "Yorick19",
-          "name_en": "Yorick19",
-          "cost": 4,
+          "name_zh": "Braum19",
+          "name_en": "Braum19",
+          "cost": 3,
           "aliases": [
-            "Yorick19"
-          ]
-        },
-        {
-          "name_zh": "TwistedFate19",
-          "name_en": "TwistedFate19",
-          "cost": 4,
-          "aliases": [
-            "TwistedFate19"
+            "Braum19"
           ]
         }
       ],
@@ -1348,7 +1423,7 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「Trickshot19」+ Olaf19/Gnar19 过渡保血，优先给打工卡穿戴主C成装",
+      "early_board": "前期围绕「Trickshot19」+ Olaf19/Draven19/Gnar19 过渡保血，优先给打工卡穿戴主C成装",
       "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
@@ -1356,34 +1431,93 @@
         "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
       "live_stats": {
-        "sample_boards": 8,
-        "avg_placement": 4.12,
-        "top4_rate_pct": 62.5,
-        "win_rate_pct": 25.0
+        "sample_boards": 10,
+        "avg_placement": 4.6,
+        "top4_rate_pct": 60.0,
+        "win_rate_pct": 0.0
+      }
+    },
+    {
+      "id": "live_juggernaut19_zac19",
+      "name_zh": "Juggernaut19Zac19 (Juggernaut19 Zac19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Zac19",
+          "name_en": "Zac19",
+          "cost": 4,
+          "aliases": [
+            "Zac19"
+          ]
+        },
+        {
+          "name_zh": "Yorick19",
+          "name_en": "Yorick19",
+          "cost": 4,
+          "aliases": [
+            "Yorick19"
+          ]
+        },
+        {
+          "name_zh": "Taric19",
+          "name_en": "Taric19",
+          "cost": 1,
+          "aliases": [
+            "Taric19"
+          ]
+        },
+        {
+          "name_zh": "Olaf19",
+          "name_en": "Olaf19",
+          "cost": 1,
+          "aliases": [
+            "Olaf19"
+          ]
+        },
+        {
+          "name_zh": "Gnar19",
+          "name_en": "Gnar19",
+          "cost": 1,
+          "aliases": [
+            "Gnar19"
+          ]
+        },
+        {
+          "name_zh": "Vayne19",
+          "name_en": "Vayne19",
+          "cost": 4,
+          "aliases": [
+            "Vayne19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Juggernaut19」+ Taric19/Olaf19/Gnar19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Zac19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 13,
+        "avg_placement": 5.31,
+        "top4_rate_pct": 38.5,
+        "win_rate_pct": 0.0
       }
     },
     {
       "id": "live_heartsteel19_yone19",
       "name_zh": "Heartsteel19Yone19 (Heartsteel19 Yone19)",
-      "tier": "A",
+      "tier": "B",
       "playstyle": "FAST_9",
       "core_units": [
-        {
-          "name_zh": "Sett19",
-          "name_en": "Sett19",
-          "cost": 1,
-          "aliases": [
-            "Sett19"
-          ]
-        },
-        {
-          "name_zh": "KSante19",
-          "name_en": "KSante19",
-          "cost": 3,
-          "aliases": [
-            "KSante19"
-          ]
-        },
         {
           "name_zh": "Kayn19",
           "name_en": "Kayn19",
@@ -1401,11 +1535,11 @@
           ]
         },
         {
-          "name_zh": "Leona19",
-          "name_en": "Leona19",
+          "name_zh": "Aphelios19",
+          "name_en": "Aphelios19",
           "cost": 4,
           "aliases": [
-            "Leona19"
+            "Aphelios19"
           ]
         },
         {
@@ -1415,6 +1549,22 @@
           "aliases": [
             "Yone19"
           ]
+        },
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
+          "cost": 3,
+          "aliases": [
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "Sett19",
+          "name_en": "Sett19",
+          "cost": 1,
+          "aliases": [
+            "Sett19"
+          ]
         }
       ],
       "priority_items": [
@@ -1423,7 +1573,7 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「Heartsteel19」+ Sett19/KSante19/Kayn19 过渡保血，优先给打工卡穿戴主C成装",
+      "early_board": "前期围绕「Heartsteel19」+ Kayn19/KSante19/Sett19 过渡保血，优先给打工卡穿戴主C成装",
       "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yone19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
@@ -1431,310 +1581,10 @@
         "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
       },
       "live_stats": {
-        "sample_boards": 13,
-        "avg_placement": 4.23,
-        "top4_rate_pct": 53.8,
-        "win_rate_pct": 15.4
-      }
-    },
-    {
-      "id": "live_swiftstriker19_yorick19",
-      "name_zh": "Swiftstriker19Yorick19 (Swiftstriker19 Yorick19)",
-      "tier": "A",
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "Galio19",
-          "name_en": "Galio19",
-          "cost": 3,
-          "aliases": [
-            "Galio19"
-          ]
-        },
-        {
-          "name_zh": "Kayle19",
-          "name_en": "Kayle19",
-          "cost": 4,
-          "aliases": [
-            "Kayle19"
-          ]
-        },
-        {
-          "name_zh": "Locke19",
-          "name_en": "Locke19",
-          "cost": 4,
-          "aliases": [
-            "Locke19"
-          ]
-        },
-        {
-          "name_zh": "Yorick19",
-          "name_en": "Yorick19",
-          "cost": 4,
-          "aliases": [
-            "Yorick19"
-          ]
-        },
-        {
-          "name_zh": "Bard19",
-          "name_en": "Bard19",
-          "cost": 3,
-          "aliases": [
-            "Bard19"
-          ]
-        },
-        {
-          "name_zh": "Swain19",
-          "name_en": "Swain19",
-          "cost": 3,
-          "aliases": [
-            "Swain19"
-          ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「Swiftstriker19」+ Galio19/Bard19/Swain19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yorick19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 13,
-        "avg_placement": 4.31,
-        "top4_rate_pct": 61.5,
-        "win_rate_pct": 0.0
-      }
-    },
-    {
-      "id": "live_pentakill19_yorick19",
-      "name_zh": "Pentakill19Yorick19 (Pentakill19 Yorick19)",
-      "tier": "A",
-      "playstyle": "FAST_9",
-      "core_units": [
-        {
-          "name_zh": "Olaf19",
-          "name_en": "Olaf19",
-          "cost": 1,
-          "aliases": [
-            "Olaf19"
-          ]
-        },
-        {
-          "name_zh": "Viego19",
-          "name_en": "Viego19",
-          "cost": 3,
-          "aliases": [
-            "Viego19"
-          ]
-        },
-        {
-          "name_zh": "Mordekaiser19",
-          "name_en": "Mordekaiser19",
-          "cost": 4,
-          "aliases": [
-            "Mordekaiser19"
-          ]
-        },
-        {
-          "name_zh": "Yorick19",
-          "name_en": "Yorick19",
-          "cost": 4,
-          "aliases": [
-            "Yorick19"
-          ]
-        },
-        {
-          "name_zh": "Karthus19",
-          "name_en": "Karthus19",
-          "cost": 2,
-          "aliases": [
-            "Karthus19"
-          ]
-        },
-        {
-          "name_zh": "Kayle19",
-          "name_en": "Kayle19",
-          "cost": 4,
-          "aliases": [
-            "Kayle19"
-          ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「Pentakill19」+ Olaf19/Viego19/Karthus19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yorick19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 8,
-        "avg_placement": 4.38,
-        "top4_rate_pct": 50.0,
-        "win_rate_pct": 12.5
-      }
-    },
-    {
-      "id": "live_garen19_uniquetrait_yuumi19",
-      "name_zh": "Garen19_UniqueTraitYuumi19 (Garen19_UniqueTrait Yuumi19)",
-      "tier": "B",
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "Yuumi19",
-          "name_en": "Yuumi19",
-          "cost": 4,
-          "aliases": [
-            "Yuumi19"
-          ]
-        },
-        {
-          "name_zh": "Leona19",
-          "name_en": "Leona19",
-          "cost": 4,
-          "aliases": [
-            "Leona19"
-          ]
-        },
-        {
-          "name_zh": "Garen19",
-          "name_en": "Garen19",
-          "cost": 4,
-          "aliases": [
-            "Garen19"
-          ]
-        },
-        {
-          "name_zh": "Illaoi19",
-          "name_en": "Illaoi19",
-          "cost": 2,
-          "aliases": [
-            "Illaoi19"
-          ]
-        },
-        {
-          "name_zh": "Lucian19",
-          "name_en": "Lucian19",
-          "cost": 2,
-          "aliases": [
-            "Lucian19"
-          ]
-        },
-        {
-          "name_zh": "Galio19",
-          "name_en": "Galio19",
-          "cost": 3,
-          "aliases": [
-            "Galio19"
-          ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「Garen19_UniqueTrait」+ Illaoi19/Lucian19/Galio19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Yuumi19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 43,
-        "avg_placement": 4.63,
-        "top4_rate_pct": 44.2,
-        "win_rate_pct": 9.3
-      }
-    },
-    {
-      "id": "live_kda19_graves19",
-      "name_zh": "KDA19Graves19 (KDA19 Graves19)",
-      "tier": "B",
-      "playstyle": "FAST_8",
-      "core_units": [
-        {
-          "name_zh": "Qiyana19",
-          "name_en": "Qiyana19",
-          "cost": 2,
-          "aliases": [
-            "Qiyana19"
-          ]
-        },
-        {
-          "name_zh": "Evelynn19",
-          "name_en": "Evelynn19",
-          "cost": 3,
-          "aliases": [
-            "Evelynn19"
-          ]
-        },
-        {
-          "name_zh": "Kennen19",
-          "name_en": "Kennen19",
-          "cost": 1,
-          "aliases": [
-            "Kennen19"
-          ]
-        },
-        {
-          "name_zh": "Ekko19",
-          "name_en": "Ekko19",
-          "cost": 3,
-          "aliases": [
-            "Ekko19"
-          ]
-        },
-        {
-          "name_zh": "Gragas19",
-          "name_en": "Gragas19",
-          "cost": 2,
-          "aliases": [
-            "Gragas19"
-          ]
-        },
-        {
-          "name_zh": "Graves19",
-          "name_en": "Graves19",
-          "cost": 4,
-          "aliases": [
-            "Graves19"
-          ]
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "WarmogsArmor",
-        "InfinityEdge",
-        "BlueBuff"
-      ],
-      "early_board": "前期围绕「KDA19」+ Qiyana19/Evelynn19/Kennen19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Graves19 沉底对角位输出，防刺客与群体控制。",
-      "tempo_rules": {
-        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
-        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
-        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
-      },
-      "live_stats": {
-        "sample_boards": 8,
-        "avg_placement": 4.75,
-        "top4_rate_pct": 50.0,
-        "win_rate_pct": 0.0
+        "sample_boards": 19,
+        "avg_placement": 5.32,
+        "top4_rate_pct": 31.6,
+        "win_rate_pct": 5.3
       }
     },
     {
@@ -1768,6 +1618,14 @@
           ]
         },
         {
+          "name_zh": "Aurora19",
+          "name_en": "Aurora19",
+          "cost": 4,
+          "aliases": [
+            "Aurora19"
+          ]
+        },
+        {
           "name_zh": "Gwen19",
           "name_en": "Gwen19",
           "cost": 4,
@@ -1782,13 +1640,80 @@
           "aliases": [
             "Annie19"
           ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「IonicSpark19」+ Elise19/Annie19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Shyvana19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 9,
+        "avg_placement": 5.56,
+        "top4_rate_pct": 22.2,
+        "win_rate_pct": 11.1
+      }
+    },
+    {
+      "id": "live_virtuosos19_thresh19",
+      "name_zh": "Virtuosos19Thresh19 (Virtuosos19 Thresh19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "Nasus19",
+          "name_en": "Nasus19",
+          "cost": 2,
+          "aliases": [
+            "Nasus19"
+          ]
         },
         {
-          "name_zh": "Tibbers19",
-          "name_en": "Tibbers19",
+          "name_zh": "Thresh19",
+          "name_en": "Thresh19",
+          "cost": 4,
+          "aliases": [
+            "Thresh19"
+          ]
+        },
+        {
+          "name_zh": "Vladimir19",
+          "name_en": "Vladimir19",
+          "cost": 4,
+          "aliases": [
+            "Vladimir19"
+          ]
+        },
+        {
+          "name_zh": "Jhin19",
+          "name_en": "Jhin19",
+          "cost": 4,
+          "aliases": [
+            "Jhin19"
+          ]
+        },
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
           "cost": 3,
           "aliases": [
-            "Tibbers19"
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
+          "aliases": [
+            "Galio19"
           ]
         }
       ],
@@ -1798,8 +1723,83 @@
         "InfinityEdge",
         "BlueBuff"
       ],
-      "early_board": "前期围绕「IonicSpark19」+ Elise19/Annie19/Tibbers19 过渡保血，优先给打工卡穿戴主C成装",
-      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Shyvana19 沉底对角位输出，防刺客与群体控制。",
+      "early_board": "前期围绕「Virtuosos19」+ Nasus19/KSante19/Galio19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Thresh19 沉底对角位输出，防刺客与群体控制。",
+      "tempo_rules": {
+        "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
+        "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
+        "4-2": "拉8人口大搜二星核心锁血，血量健康再考虑上9"
+      },
+      "live_stats": {
+        "sample_boards": 9,
+        "avg_placement": 5.67,
+        "top4_rate_pct": 33.3,
+        "win_rate_pct": 0.0
+      }
+    },
+    {
+      "id": "live_garen19_uniquetrait_leona19",
+      "name_zh": "Garen19_UniqueTraitLeona19 (Garen19_UniqueTrait Leona19)",
+      "tier": "B",
+      "playstyle": "FAST_8",
+      "core_units": [
+        {
+          "name_zh": "KSante19",
+          "name_en": "KSante19",
+          "cost": 3,
+          "aliases": [
+            "KSante19"
+          ]
+        },
+        {
+          "name_zh": "19_Ahri",
+          "name_en": "19_Ahri",
+          "cost": 4,
+          "aliases": [
+            "19_Ahri"
+          ]
+        },
+        {
+          "name_zh": "Leona19",
+          "name_en": "Leona19",
+          "cost": 4,
+          "aliases": [
+            "Leona19"
+          ]
+        },
+        {
+          "name_zh": "Garen19",
+          "name_en": "Garen19",
+          "cost": 4,
+          "aliases": [
+            "Garen19"
+          ]
+        },
+        {
+          "name_zh": "Galio19",
+          "name_en": "Galio19",
+          "cost": 3,
+          "aliases": [
+            "Galio19"
+          ]
+        },
+        {
+          "name_zh": "Lucian19",
+          "name_en": "Lucian19",
+          "cost": 2,
+          "aliases": [
+            "Lucian19"
+          ]
+        }
+      ],
+      "priority_items": [
+        "GuinsoosRageblade",
+        "WarmogsArmor",
+        "InfinityEdge",
+        "BlueBuff"
+      ],
+      "early_board": "前期围绕「Garen19_UniqueTrait」+ KSante19/Galio19/Lucian19 过渡保血，优先给打工卡穿戴主C成装",
+      "positioning_tip": "高费前排顶第一排吸收伤害，核心主C Leona19 沉底对角位输出，防刺客与群体控制。",
       "tempo_rules": {
         "2-1": "连胜拉人口合通用过渡装，连败控血吃满利息",
         "3-2": "拉6人口补羁绊稳血，血量低于60可小搜",
@@ -1807,8 +1807,8 @@
       },
       "live_stats": {
         "sample_boards": 10,
-        "avg_placement": 5.8,
-        "top4_rate_pct": 30.0,
+        "avg_placement": 5.9,
+        "top4_rate_pct": 20.0,
         "win_rate_pct": 0.0
       }
     }
