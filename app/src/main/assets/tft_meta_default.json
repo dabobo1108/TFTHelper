@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "patch": "19.2b",
   "set_name": "Set 19 棱彩巡演 (Prismatic Tour)",
-  "updated_at": "2026-12-24T08:00:00Z",
+  "updated_at": "2026-12-25T14:00:00Z",
   "components": [
     {
       "id": "BF",
@@ -891,6 +891,149 @@
         "4-2": 4.45
       },
       "note": "随机转职加锻造器，前期灵活定阵"
+    },
+    {
+      "id": "heroic_grab_bag_plus",
+      "name_zh": "英勇福袋+",
+      "name_en": "Heroic Grab Bag+",
+      "aliases": [
+        "英勇福袋",
+        "英勇福袋+",
+        "Heroic Grab Bag"
+      ],
+      "tier": "S",
+      "category": "REROLL",
+      "avp_by_stage": {
+        "2-1": 4.02,
+        "3-2": 3.94,
+        "4-2": 4.05
+      },
+      "note": "2个次级复制器加8金币，3-2追二星/三星核心极强"
+    },
+    {
+      "id": "level8_rolldown_legend",
+      "name_zh": "8级D干的传说",
+      "name_en": "Legend of the Level 8 Rolldown",
+      "aliases": [
+        "8级D干的传说",
+        "8级D干",
+        "八级D干的传说"
+      ],
+      "tier": "S",
+      "category": "ECON",
+      "avp_by_stage": {
+        "2-1": 3.96,
+        "3-2": 3.98,
+        "4-2": 4.18
+      },
+      "note": "到8级送20次免费刷新，速8运营阵容顶级海克斯"
+    },
+    {
+      "id": "prismatic_ticket",
+      "name_zh": "棱彩门票",
+      "name_en": "Prismatic Ticket",
+      "aliases": [
+        "棱彩门票",
+        "Prismatic Ticket"
+      ],
+      "tier": "S",
+      "category": "REROLL",
+      "avp_by_stage": {
+        "2-1": 3.88,
+        "3-2": 3.95,
+        "4-2": 4.15
+      },
+      "note": "高概率免费刷新，赌狗与速8D牌均极强"
+    },
+    {
+      "id": "trade_sector",
+      "name_zh": "DD街区",
+      "name_en": "Trade Sector",
+      "aliases": [
+        "DD街区",
+        "Trade Sector"
+      ],
+      "tier": "A",
+      "category": "REROLL",
+      "avp_by_stage": {
+        "2-1": 4.08,
+        "3-2": 4.22,
+        "4-2": 4.55
+      },
+      "note": "每回合白嫖一次刷新，前期过渡和追三星都舒服"
+    },
+    {
+      "id": "hedge_fund",
+      "name_zh": "对冲基金",
+      "name_en": "Hedge Fund",
+      "aliases": [
+        "对冲基金",
+        "对冲基金+",
+        "Hedge Fund"
+      ],
+      "tier": "S",
+      "category": "ECON",
+      "avp_by_stage": {
+        "2-1": 3.86,
+        "3-2": 4.08,
+        "4-2": 4.48
+      },
+      "note": "超高利息上限+即时金币，轻松速9大成"
+    },
+    {
+      "id": "rich_get_richer",
+      "name_zh": "利滚利",
+      "name_en": "Rich Get Richer",
+      "aliases": [
+        "利滚利",
+        "利滚利+",
+        "Rich Get Richer"
+      ],
+      "tier": "A",
+      "category": "ECON",
+      "avp_by_stage": {
+        "2-1": 4.04,
+        "3-2": 4.18,
+        "4-2": 4.58
+      },
+      "note": "70金币利息上限，运营节奏非常平滑"
+    },
+    {
+      "id": "invested",
+      "name_zh": "投资",
+      "name_en": "Invested",
+      "aliases": [
+        "投资",
+        "投资+",
+        "投资++",
+        "Invested"
+      ],
+      "tier": "S",
+      "category": "ECON",
+      "avp_by_stage": {
+        "2-1": 3.92,
+        "3-2": 3.98,
+        "4-2": 4.08
+      },
+      "note": "大量金币加持续免费刷新，后期上限极高"
+    },
+    {
+      "id": "healing_orbs",
+      "name_zh": "治疗法球",
+      "name_en": "Healing Orbs",
+      "aliases": [
+        "治疗法球I",
+        "治疗法球II",
+        "Healing Orbs"
+      ],
+      "tier": "A",
+      "category": "COMBAT",
+      "avp_by_stage": {
+        "2-1": 4.18,
+        "3-2": 4.1,
+        "4-2": 4.02
+      },
+      "note": "击杀回血，前排战士和残局收割阵容极佳"
     }
   ],
   "comps": [
@@ -970,7 +1113,98 @@
         "4-2": "拉8人口大搜二星莫德凯撒与佛耶戈锁血，后续上9补约里克"
       },
       "early_board": "奥拉夫+凯尔+低费斗士带饮血/泰坦打工",
-      "positioning_tip": "莫德凯撒与佛耶戈同侧二排防集火，约里克单顶前排"
+      "positioning_tip": "莫德凯撒与佛耶戈同侧二排防集火，约里克单顶前排",
+      "traits_zh": [
+        "五杀摇滚",
+        "主宰",
+        "大触打击乐",
+        "迅击鼓手"
+      ]
+    },
+    {
+      "id": "sea_song_vocalist",
+      "name_zh": "海之歌主唱 (Sea Song Vocalist)",
+      "tier": "S",
+      "avg_place": 4.12,
+      "playstyle": "FAST_8",
+      "traits_zh": [
+        "海之歌",
+        "主唱",
+        "独立音乐人",
+        "主宰",
+        "大触打击乐"
+      ],
+      "core_units": [
+        {
+          "name_zh": "萨勒芬妮",
+          "name_en": "Seraphine",
+          "aliases": [
+            "芬妮"
+          ],
+          "cost": 3,
+          "is_carry": true
+        },
+        {
+          "name_zh": "娑娜",
+          "name_en": "Sona",
+          "aliases": [
+            "琴女"
+          ],
+          "cost": 5,
+          "is_carry": true
+        },
+        {
+          "name_zh": "俄洛伊",
+          "name_en": "Illaoi",
+          "aliases": [
+            "触手妈"
+          ],
+          "cost": 5,
+          "is_carry": false
+        },
+        {
+          "name_zh": "布里茨",
+          "name_en": "Blitzcrank",
+          "aliases": [
+            "机器人"
+          ],
+          "cost": 4,
+          "is_carry": false
+        },
+        {
+          "name_zh": "阿狸",
+          "name_en": "Ahri",
+          "aliases": [
+            "狐狸"
+          ],
+          "cost": 4,
+          "is_carry": false
+        },
+        {
+          "name_zh": "艾克",
+          "name_en": "Ekko",
+          "aliases": [
+            "时间刺客"
+          ],
+          "cost": 3,
+          "is_carry": false
+        }
+      ],
+      "priority_items": [
+        "SpearOfShojin",
+        "BlueBuff",
+        "JeweledGauntlet",
+        "NashorsTooth",
+        "IonicSpark",
+        "WarmogsArmor"
+      ],
+      "tempo_rules": {
+        "2-1": "前期直接开3海之歌+2主唱+独立音乐人连胜过渡，蓝霸符/青龙刀直接给主唱打工",
+        "3-2": "拉6人口补主宰/大触打击乐前排稳血，不乱D牌吃满利息",
+        "4-2": "拉8人口搜二星核心前排与主唱主C，血量健康上9补娑娜与俄洛伊"
+      },
+      "early_board": "3海之歌+2主唱+独立音乐人配主宰前排过渡，法系装直接合",
+      "positioning_tip": "主宰与触手前排顶第一排抗伤，主唱后排一字沉底远离敌方集火"
     },
     {
       "id": "choreographer_ahri",
@@ -1048,7 +1282,13 @@
         "4-2": "拉8人口大搜二星阿狸与二星前排，成型即吃分"
       },
       "early_board": "萨勒芬妮+莉莉娅+妮蔻带蓝霸符打工",
-      "positioning_tip": "阿狸缩底角远离敌方刺客，加里奥与扎克居中吸收火力"
+      "positioning_tip": "阿狸缩底角远离敌方刺客，加里奥与扎克居中吸收火力",
+      "traits_zh": [
+        "编舞",
+        "K/DA",
+        "主唱",
+        "法师"
+      ]
     },
     {
       "id": "classical_jhin",
@@ -1116,8 +1356,14 @@
         "3-2": "拉6稳血，吃满50利息规划4-2拉8",
         "4-2": "拉8人口搜二星烬与锤石，成型后上9补梅尔提上限"
       },
-      "early_board": "低费物理射手+重装前排带无尽/轻语打工",
-      "positioning_tip": "烬放底角与敌方主C对角，锤石与奎桑提放第一排左右两侧"
+      "early_board": "低费物理射手+主宰前排带无尽/轻语打工",
+      "positioning_tip": "烬放底角与敌方主C对角，锤石与奎桑提放第一排左右两侧",
+      "traits_zh": [
+        "古典",
+        "戏命师",
+        "迅击鼓手",
+        "护卫"
+      ]
     },
     {
       "id": "gufeng_xayah",
@@ -1186,7 +1432,13 @@
         "4-2": "拉8人口搜二星霞+二星洛/狗头锁血"
       },
       "early_board": "艾希或低费攻速牌带羊刀+斗士前排打工",
-      "positioning_tip": "霞放底角吃攻速启动，洛与慎站前排中间保后排"
+      "positioning_tip": "霞放底角吃攻速启动，洛与慎站前排中间保后排",
+      "traits_zh": [
+        "古风",
+        "迅击鼓手",
+        "护卫",
+        "编舞"
+      ]
     },
     {
       "id": "zeri_vladimir_fast9",
@@ -1255,7 +1507,13 @@
         "4-2": "8级小搜稳血即可，5-1必须拉9大搜二星泽丽与五费大核"
       },
       "early_board": "任意二星连胜体系+羊刀/日炎强力打工",
-      "positioning_tip": "泽丽与卢锡安分站两侧底角防AOE，蒙多单顶吸伤"
+      "positioning_tip": "泽丽与卢锡安分站两侧底角防AOE，蒙多单顶吸伤",
+      "traits_zh": [
+        "心之钢",
+        "爵士乐",
+        "主宰",
+        "大触打击乐"
+      ]
     },
     {
       "id": "jazz_jinx",
@@ -1324,7 +1582,13 @@
         "4-2": "拉8搜二星金克丝并拼出尽量多的2件套羁绊"
       },
       "early_board": "多羁绊2星拼多多带羊刀/红霸符过渡",
-      "positioning_tip": "金克丝与悠米同侧缩角，艾克与扎克顶第一排"
+      "positioning_tip": "金克丝与悠米同侧缩角，艾克与扎克顶第一排",
+      "traits_zh": [
+        "爵士乐",
+        "朋克",
+        "大触打击乐",
+        "护卫"
+      ]
     },
     {
       "id": "reroll_qiyana",
@@ -1392,76 +1656,13 @@
         "4-2": "奇亚娜三星后立刻拉人口补高费羁绊"
       },
       "early_board": "奇亚娜+贾克斯直接上场吃战士装打工",
-      "positioning_tip": "奇亚娜放第二排侧翼切入敌方后排，贾克斯顶正前方"
-    },
-    {
-      "id": "reroll_ashe",
-      "name_zh": "重装寒冰 (Lvl 6 Reroll Ashe)",
-      "tier": "A",
-      "avg_place": 4.28,
-      "playstyle": "REROLL_6",
-      "core_units": [
-        {
-          "name_zh": "艾希",
-          "name_en": "Ashe",
-          "aliases": [
-            "寒冰"
-          ],
-          "cost": 2,
-          "is_carry": true
-        },
-        {
-          "name_zh": "内瑟斯",
-          "name_en": "Nasus",
-          "aliases": [
-            "狗头"
-          ],
-          "cost": 4,
-          "is_carry": false
-        },
-        {
-          "name_zh": "盖伦",
-          "name_en": "Garen",
-          "aliases": [
-            "德玛"
-          ],
-          "cost": 2,
-          "is_carry": false
-        },
-        {
-          "name_zh": "阿木木",
-          "name_en": "Amumu",
-          "aliases": [
-            "木木"
-          ],
-          "cost": 3,
-          "is_carry": false
-        },
-        {
-          "name_zh": "瑟提",
-          "name_en": "Sett",
-          "aliases": [
-            "腕豪"
-          ],
-          "cost": 2,
-          "is_carry": false
-        }
-      ],
-      "priority_items": [
-        "GuinsoosRageblade",
-        "LastWhisper",
-        "InfinityEdge",
-        "WarmogsArmor",
-        "GargoyleStoneplate",
-        "SunfireCape"
-      ],
-      "tempo_rules": {
-        "2-1": "攻速开局且艾希数量多时玩，前期吃连败或连胜攒50金",
-        "3-2": "6人口卡50利息慢D三星艾希和三星前排",
-        "4-2": "艾希三星后上7/8补高重装与狗头"
-      },
-      "early_board": "艾希+盖伦+瑟提低费重装直接过渡",
-      "positioning_tip": "艾希站底角防钩，三星重装一字排开顶前排"
+      "positioning_tip": "奇亚娜放第二排侧翼切入敌方后排，贾克斯顶正前方",
+      "traits_zh": [
+        "真实伤害",
+        "主宰",
+        "迅击鼓手",
+        "舞者"
+      ]
     },
     {
       "id": "reroll_kaisa_viego",
@@ -1530,7 +1731,13 @@
         "4-2": "7人口卡50利息慢D三星卡莎与斯维因，血量低直接梭哈"
       },
       "early_board": "低费射手带青龙刀+斯维因前排打工",
-      "positioning_tip": "卡莎缩底角防切，佛耶戈放二排侧翼收割残局"
+      "positioning_tip": "卡莎缩底角防切，佛耶戈放二排侧翼收割残局",
+      "traits_zh": [
+        "K/DA",
+        "五杀摇滚",
+        "大触打击乐",
+        "迅击鼓手"
+      ]
     },
     {
       "id": "reroll_ziggs_neeko",
@@ -1599,7 +1806,13 @@
         "4-2": "三星后快速拉7/8开高K/DA补阿狸"
       },
       "early_board": "吉格斯+莉莉娅+萨勒芬妮直接KDA打工",
-      "positioning_tip": "吉格斯站灯光格底角，妮蔻带肉装单顶前排聚怪"
+      "positioning_tip": "吉格斯站灯光格底角，妮蔻带肉装单顶前排聚怪",
+      "traits_zh": [
+        "K/DA",
+        "主唱",
+        "编舞",
+        "法师"
+      ]
     }
   ]
 }
