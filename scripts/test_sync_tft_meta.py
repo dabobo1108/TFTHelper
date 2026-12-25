@@ -32,6 +32,11 @@ class SyncTftMetaTest(unittest.TestCase):
 
     def test_clean_api_token_strips_set19_suffixes_and_variants(self):
         self.assertEqual(sync.clean_api_token("TFT19_Yorick19"), "Yorick")
+        self.assertEqual(sync.clean_api_token("TFTSet19_Yorick19"), "Yorick")
+        self.assertEqual(sync.clean_api_token("TFTSet19_Seraphine19_Indie"), "Seraphine")
+        self.assertEqual(sync.clean_api_token("TFTSet19_19_Ahri"), "Ahri")
+        self.assertEqual(sync.clean_api_token("TFTSet19_Swiftstriker19"), "Swiftstriker")
+        self.assertEqual(sync.clean_api_token("TFT_Set19_Olaf19"), "Olaf")
         self.assertEqual(sync.clean_api_token("TFT19_Seraphine19_Indie"), "Seraphine")
         self.assertEqual(sync.clean_api_token("TFT_19_Ahri"), "Ahri")
         self.assertEqual(sync.clean_api_token("Set19_Swiftstriker19"), "Swiftstriker")

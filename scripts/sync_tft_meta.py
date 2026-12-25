@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated TFT Meta Sync & Real High-Elo Match Aggregation Pipeline (v1.4).
+Automated TFT Meta Sync & Real High-Elo Match Aggregation Pipeline (v1.5).
 1. Fetches live patch metadata & bilingual champion/trait/item/augment dictionaries from CommunityDragon.
 2. Normalizes Set 19+ Riot API suffixes (e.g. Olaf19, Yorick19, Seraphine19_Indie, Swiftstriker19)
    and filters out solo _UniqueTrait tags when clustering boards.
@@ -207,7 +207,7 @@ def clean_api_token(api_name: str) -> str:
     - 'Set19_Garen19_UniqueTrait' -> 'Garen'
     """
     s = api_name.strip()
-    s = re.sub(r"^(?:TFT|Set)\d*_", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^(?:TFT_?Set|TFT|Set)\d*_", "", s, flags=re.IGNORECASE)
     s = re.sub(r"^\d+_", "", s)
     if "_" in s:
         s = s.split("_", 1)[0]
